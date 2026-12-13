@@ -63,3 +63,9 @@ All Thrive-file edits go through one re-runnable script,
   `ScreenshotRunner` (now takes a button to press, for editor tabs).
 - Benchmark A/B against a run with Thrive's files, back to back.
 - Screenshots to Brennan before M6.
+
+## Status (12/13/2026)
+
+Items 1–5 done on `m5-multicellular`. Checked in MulticellularTest
+(sinew vs Thrive), real body-plan editor, microbe editor and Macroscopic
+stage shots (`m5_*`), benchmark in `docs/PERF_BASELINE.md`.

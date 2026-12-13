@@ -62,3 +62,12 @@ a re-run right after matched the control).
 
 Stationary and AI are within ~3% of Thrive's burst and above the floors.
 Spawns/stress swing wildly run to run on this machine in both builds.
+
+## M5 multicellular (12/13/2026)
+
+| Run | Stationary | AI | Spawns | Stress avg | Stress min | Deaths min |
+|---|---|---|---|---|---|---|
+| m5-multicellular | 159.02 | 142.92 | 2357 | 83.54 | 45 | 66 |
+
+All above the floors except deaths min (66 vs 72), which swings 12–78 run
+to run in every build so far; M5 doesn't touch death visuals.
