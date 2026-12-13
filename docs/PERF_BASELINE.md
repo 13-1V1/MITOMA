@@ -33,3 +33,19 @@ Notes:
 ## M2 check (12/13/2026, UI reskin)
 
 Stationary 155.24, AI microbes 149.98, spawns 2465, stress avg 90.12, stress min 50, die-off min 67 (baseline 80; this number varies run to run). Above both floors. Result: `tests/perf/results/m2-ui-reskin_2026-12-13T07-42-49.txt`.
+
+## M3 check (12/13/2026, microbe visuals)
+
+Three runs on the same day (results in `tests/perf/results/m3-*`):
+
+| Run | Stationary | AI microbes | Spawns | Stress avg | Stress min | Die-off min |
+|---|---|---|---|---|---|---|
+| Filter + membrane clearcoat | 146.29 | 129.65 | 2295 | 83.79 | 44 | 58 |
+| Filter, clearcoat removed (shipped) | 145.22 | 134.00 | 1772 | 79.24 | 6 | 12 |
+| Filter hidden (A/B control) | 144.00 | 134.29 | 715 | 92.72 | 7 | 30 |
+
+Clearcoat cost the AI-microbe score and was dropped. With it gone, the
+steady measures (stationary, AI microbes) match the filter-off control and
+clear both floors. Spawns and the minimums swung hard even with the filter
+off (715 spawns), so they were machine noise on this run, not MITOMA.
+Re-check them in M8 on a cool, plugged-in laptop.

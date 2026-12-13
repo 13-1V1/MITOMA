@@ -31,6 +31,12 @@ public partial class MitomaPostFX : Control
     private string? currentBiome;
     private float checkTimer;
 
+    /// <summary>
+    ///   Biome to grade for when not inside a microbe stage (sandbox scenes).
+    /// </summary>
+    [Export]
+    public string? ForcedBiome { get; set; }
+
     public override void _Ready()
     {
         material = (ShaderMaterial)GetNode<ColorRect>("Filter").Material;
@@ -82,7 +88,7 @@ public partial class MitomaPostFX : Control
         if (GetParent() is MicrobeStage stage)
             return stage.CurrentGame?.GameWorld.Map.CurrentPatch?.Background;
 
-        return null;
+        return string.IsNullOrEmpty(ForcedBiome) ? null : ForcedBiome;
     }
 
     private void ApplySettings()

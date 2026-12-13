@@ -33,9 +33,11 @@ changes. Perf within 10% of `docs/PERF_BASELINE.md`.
    "MITOMA" block, added at runtime by `src/mitoma` code (a one-line hook in
    `OptionsMenu.cs`). Gamepad-focusable.
 4. **Wetter membranes** — new albedo / damaged textures for the 6 membrane
-   types (Gemini via Chrome, tileable), normal maps baked from them by a
-   script, replaced in place at Thrive's paths. In `Membrane.gdshader` only
-   the surface values change (lower roughness = wet sheen).
+   types (Gemini via Chrome), normal maps baked from them by
+   `tools/mitoma/make_membranes.py`. Stored in `assets/mitoma/textures/
+   membranes/`; the script repoints `membranes.json` texture paths (no
+   stats touched). In `Membrane.gdshader` only roughness changes
+   (0.5 → 0.22, wet sheen). Clearcoat was tried and dropped for frame rate.
 
 ## Not in M3
 
@@ -46,8 +48,23 @@ changes. Perf within 10% of `docs/PERF_BASELINE.md`.
 
 ## Checks
 
-- Sandbox: `MicrobeStageStarter.tscn` screenshots, before and after, in at
-  least 3 biomes.
+- Sandbox: before/after screenshots. `MicrobeStageStarter` always starts in
+  the vent, so other biomes are checked in `tests/mitoma/BiomeGradeTest.tscn`
+  (each biome's own background art, filter on/off).
 - Every toggle works and saves.
 - Benchmark within 10% of baseline.
 - Show Brennan before M4.
+
+## Status (12/13/2026)
+
+- Done: post filter, per-biome grades, Options toggles
+  (`tests/mitoma/OptionsToggleTest.tscn` passes), membranes
+  (`tests/mitoma/MembraneGallery.tscn`).
+
+## Follow-ups found during M3
+
+- Silica (and a bit cellulose) damaged look is subtle — revisit in M4 gore.
+- Starting species is still named "Primum thrivium"
+  (`src/general/GameWorld.cs`) — a player-visible Thrive pun; rename needs
+  a one-line hook into `MitomaBrand`.
+- HUD "E" / "C" buttons are still bright cyan (M2 leftover).
