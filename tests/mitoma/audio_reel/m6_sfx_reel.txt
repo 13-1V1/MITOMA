@@ -1,4 +1,4 @@
-Order (1 s gap between sounds; reel boosted +6 dB for listening):
+1 s gap between sounds; whole reel boosted for listening.
 1. gui/button-hover-click
 2. gui/click_place_success
 3. gui/click_place_blocked
@@ -21,4 +21,8 @@ Order (1 s gap between sounds; reel boosted +6 dB for listening):
 20. microbe-atp-damage
 21. microbe-death
 22. microbe-death-2
-Then 20 s of each ambience bed: microbe-ambience, microbe-ambience2, microbe-ambience-3, ice-groans-ambience, underwater-explosions-ambience
+23. ambience: microbe-ambience (20 s)
+24. ambience: microbe-ambience2 (20 s)
+25. ambience: microbe-ambience-3 (20 s)
+26. ambience: ice-groans-ambience (20 s)
+27. ambience: underwater-explosions-ambience (20 s)
