@@ -1,0 +1,13 @@
+Stationary microbes score: 147.82
+AI microbes score: 145.61
+Spawns until no 60 FPS: 2052
+Microbe stress average FPS: 81.67
+Microbe stress min FPS: 19
+Alive microbes: 128
+Waiting for microbes to die: 174.91
+Microbe deaths minimum FPS: 80
+Remaining microbes: 40
+Total test duration: 412.7s
+CPU: Intel(R) Core(TM) Ultra 9 275HX (used tasks: 12, native: 6, sim threads: True)
+GPU: NVIDIA GeForce RTX 5070 Ti Laptop GPU
+OS: Windows
