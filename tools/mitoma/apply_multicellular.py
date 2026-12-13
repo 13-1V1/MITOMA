@@ -6,10 +6,11 @@
 # of a file wins a conflict.   python tools/mitoma/apply_multicellular.py
 #
 # - EditorArrow.tscn: bile-green arrow (both editors)
-# - IntercellularConnection.tscn: sinew texture + normal map (Thrive's
-#   uid is dropped from swapped lines: Godot trusts a uid over its path)
+# - IntercellularConnection.tscn: MITOMA sinew shader (shaders/mitoma/
+#   Sinew.gdshader) + membrane tissue detail. Thrive's uid is dropped from
+#   the swapped line: Godot trusts a uid over its path.
 # - MacroscopicStage.tscn: add the MITOMA post-process filter
-# Texture art: tools/mitoma/make_editor_hexes.py, make_sinew.py.
+# Texture art: tools/mitoma/make_editor_hexes.py.
 import pathlib
 import sys
 
@@ -30,11 +31,15 @@ EDITS = [
      'surface_material_override/0 = ExtResource("mitoma_arrow0")\n'
      'surface_material_override/1 = ExtResource("mitoma_arrow1")\n'),
     ("src/multicellular_stage/IntercellularConnection.tscn",
-     '[ext_resource type="Texture2D" uid="uid://cwogwp0ip1n3p" path="res://assets/textures/IntercellularMatrix.png" id="1_2enjh"]',
-     '[ext_resource type="Texture2D" path="res://assets/mitoma/textures/multicellular/Sinew.png" id="1_2enjh"]'),
+     '[ext_resource type="Shader" uid="uid://ds2t62ln8y85p" path="res://shaders/IntercellularConnection.gdshader" id="1_ohjgk"]\n',
+     '[ext_resource type="Shader" path="res://shaders/mitoma/Sinew.gdshader" id="1_ohjgk"]\n'
+     '[ext_resource type="Texture2D" path="res://assets/mitoma/textures/membranes/SingleMembrane.png" id="mitoma_tissue"]\n'
+     '[ext_resource type="Texture2D" path="res://assets/mitoma/textures/membranes/SingleMembrane_normal.png" id="mitoma_tissue_n"]\n'),
     ("src/multicellular_stage/IntercellularConnection.tscn",
-     '[ext_resource type="Texture2D" uid="uid://dy8uqfppw8wxk" path="res://assets/textures/IntercellularMatrixNormal.png" id="2_ohjgk"]',
-     '[ext_resource type="Texture2D" path="res://assets/mitoma/textures/multicellular/Sinew_normal.png" id="2_ohjgk"]'),
+     'shader_parameter/tint = Vector3(1, 1, 1)\n',
+     'shader_parameter/tint = Vector3(1, 1, 1)\n'
+     'shader_parameter/tissueTexture = ExtResource("mitoma_tissue")\n'
+     'shader_parameter/tissueNormal = ExtResource("mitoma_tissue_n")\n'),
     ("src/macroscopic_stage/MacroscopicStage.tscn",
      'path="res://src/macroscopic_stage/ProgressBarSystem.tscn" id="12"]\n',
      'path="res://src/macroscopic_stage/ProgressBarSystem.tscn" id="12"]\n'

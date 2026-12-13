@@ -3,7 +3,7 @@
 #
 # Sandbox for M5: three joined cells per row, with the real connection scene
 # placed the way IntercellularMatrixSystem does (scale 5 x len+3, flat quad).
-# Top row: Thrive's capsule texture. Bottom row: MITOMA sinew.
+# Top row: Thrive's capsule shader. Bottom row: MITOMA sinew shader.
 #   godot --path . res://tests/mitoma/MulticellularTest.tscn
 # Saves tests/tools/shots/m5_sinew.png and quits.
 extends Node3D
@@ -11,7 +11,8 @@ extends Node3D
 const SHOTS := "res://tests/tools/shots"
 const CONNECTION := "res://src/multicellular_stage/IntercellularConnection.tscn"
 const RADIUS := 4.0
-const GAP := 3.0
+# Game colonies pack tight: the joint mostly hides under the membranes.
+const GAP := 1.0
 # Species tints, like ApplyConnectionMaterialParameters passes in.
 const TINTS := [Vector3(0.85, 0.75, 0.6), Vector3(0.7, 0.85, 0.65), Vector3(0.9, 0.7, 0.75)]
 
@@ -64,8 +65,7 @@ func _add_connection(a: Vector3, b: Vector3, thrive: bool, tint: Vector3) -> voi
 	connection.material_override = mat
 	mat.set_shader_parameter("tint", tint)
 	if thrive:
-		mat.set_shader_parameter("mainTexture", load("res://assets/textures/IntercellularMatrix.png"))
-		mat.set_shader_parameter("normalTexture", load("res://assets/textures/IntercellularMatrixNormal.png"))
+		mat.shader = load("res://shaders/IntercellularConnection.gdshader")
 
 
 func _shoot() -> void:

@@ -35,10 +35,14 @@ also finishes an M2/M3 leftover there.
    through `surface_material_override` lines in `EditorArrow.tscn`, using a
    new material in `assets/mitoma/materials/`. Applied by a re-runnable
    script.
-3. **Cell connections** — new sinew texture + normal map
-   (`assets/mitoma/textures/multicellular/`), pointed at from
-   `IntercellularConnection.tscn` by the same script. Wet, fibrous,
-   slightly translucent; still takes the species tint.
+3. **Cell connections** — new shader `shaders/mitoma/Sinew.gdshader`
+   pointed at from `IntercellularConnection.tscn`: the joint looks like the
+   cells' own membrane stretched and fused (MITOMA membrane tissue, rounded
+   tube lighting, raw red core), still tinted by species. A first try (flat
+   striped pink texture) looked cheap and was judged in a sandbox that
+   spread cells apart; real colonies pack tight, so the joint is checked in
+   the real stage (`tests/mitoma/StageColonyShot`, grows a colony with
+   Thrive's own cheats).
 4. **Macroscopic filter** — add the `MitomaPostFX` node to
    `MacroscopicStage.tscn` and let it read the biome from any creature stage
    (one small change in `MitomaPostFX.cs`, MITOMA's own file).
