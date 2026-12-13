@@ -207,8 +207,8 @@ public partial class MainMenu : NodeWithInput
         RunMenuSetup();
 
         // Start the intro video
-        if (Settings.Instance.PlayIntroVideo && LaunchOptions.VideosEnabled && !IsReturningToMenu &&
-            SafeModeStartupHandler.AreVideosAllowed())
+        if (MitomaBrand.THRIVE_INTRO_VIDEO_ALLOWED && Settings.Instance.PlayIntroVideo &&
+            LaunchOptions.VideosEnabled && !IsReturningToMenu && SafeModeStartupHandler.AreVideosAllowed())
         {
             // Hide menu buttons to prevent them grabbing focus during intro video
             GetCurrentMenu()?.Hide();
@@ -227,7 +227,7 @@ public partial class MainMenu : NodeWithInput
         // Start this early here to make sure this is ready as soon as possible
         // In the case where patch notes take up the news feed, this is still not a complete waste as if the player
         // exits to the menu after playing a bit they'll see the news feed
-        if (Settings.Instance.ThriveNewsFeedEnabled)
+        if (MitomaBrand.THRIVE_NEWS_FEED_ALLOWED && Settings.Instance.ThriveNewsFeedEnabled)
         {
             ThriveNewsFeed.GetFeedContents();
         }
@@ -361,7 +361,7 @@ public partial class MainMenu : NodeWithInput
         // Hide the website button container whenever anything else is pressed, and only display the social media icons
         // if a menu is visible
         websiteButtonsContainer.Visible = false;
-        socialMediaContainer.Visible = index != uint.MaxValue;
+        socialMediaContainer.Visible = MitomaBrand.SHOW_THRIVE_COMMUNITY_LINKS && index != uint.MaxValue;
         feedPositioner.Visible = index != uint.MaxValue;
 
         // Allow disabling all the menus for going to the options menu
@@ -443,6 +443,15 @@ public partial class MainMenu : NodeWithInput
 
         UpdateStoreVersionStatus();
         UpdateLauncherState();
+
+        if (!MitomaBrand.SHOW_THRIVE_COMMUNITY_LINKS)
+        {
+            socialMediaContainer.Visible = false;
+            MitomaBrand.HideNodes(this, "MenuContainers/Menus/VBoxContainer/Extras/VisitSuggestionsSite");
+        }
+
+        if (!MitomaBrand.THRIVE_NEWS_FEED_ALLOWED)
+            newsFeedDisabler.Visible = false;
 
         // Hide patch notes when it does not want to be shown
         if (!Settings.Instance.ShowNewPatchNotes)
@@ -707,7 +716,7 @@ public partial class MainMenu : NodeWithInput
         if (!settings.ShowNewPatchNotes && patchNotesDisabler.Visible)
         {
             patchNotesDisabler.Visible = false;
-            newsFeedDisabler.Visible = true;
+            newsFeedDisabler.Visible = MitomaBrand.THRIVE_NEWS_FEED_ALLOWED;
         }
         else if (settings.ShowNewPatchNotes && !patchNotesDisabler.Visible)
         {
@@ -894,7 +903,7 @@ public partial class MainMenu : NodeWithInput
     private void ViewSourceCodePressed()
     {
         GUICommon.Instance.PlayButtonPressSound();
-        OS.ShellOpen("https://github.com/Revolutionary-Games/Thrive");
+        OS.ShellOpen(MitomaBrand.SOURCE_CODE_URL);
     }
 
     private void QuitPressed()

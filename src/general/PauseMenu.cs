@@ -259,6 +259,9 @@ public partial class PauseMenu : CanvasLayer
         // Pause menu starts off hidden
         Visible = false;
 
+        if (!MitomaBrand.SHOW_THRIVE_COMMUNITY_LINKS)
+            MitomaBrand.HideNodes(this, "CenterContainer/PrimaryMenu/ReportBug");
+
         animationPlayer = GetNode<AnimationPlayer>("AnimationPlayer");
 
         // We want to animate the achievements closing so we disable the default close

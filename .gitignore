@@ -171,3 +171,6 @@ perf.data
 
 # Dev tools
 .direnv/
+
+# MITOMA screenshot tool output
+/tests/tools/shots/

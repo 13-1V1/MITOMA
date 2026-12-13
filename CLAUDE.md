@@ -1,0 +1,58 @@
+# MITOMA
+
+Dark body-horror reskin of **Thrive 2.0.0** (Godot 4.7.2 .NET, C#, GPLv3 code,
+CC-BY-SA 3.0 assets). Pass 1 changes look, sound, branding and controller
+support only — **no gameplay, balance or simulation changes**. If a visual
+change needs gameplay code, stop and ask.
+
+## Where things are
+
+- `docs/SETUP.md` — build and run commands (Godot path, native libs).
+- `docs/CODEMAP.md` — where visuals, UI, audio, input and branding live.
+- `docs/PERF_BASELINE.md` — M0 frame rate; reskin must stay within ~10%.
+- `ASSET_LICENSES.md` — log every new or replaced asset here (CC0 / CC-BY /
+  CC-BY-SA only).
+- `AGENTS.md`, `doc/` — Thrive's own contributor docs and code style.
+
+## Milestones
+
+M0 fork & build — done. M1 rebrand — done. Next: M2 UI reskin, M3 microbe
+visuals, M4 gore FX, M5 multicellular, M6 audio, M7 controller, M8 verify.
+Show screenshots at the end of M2–M5 before moving on.
+
+## Rules for changes
+
+- Keep upstream merges easy: new files, swapped assets and data edits over
+  edits inside Thrive's scripts. When a Thrive file must change, keep it to
+  a line or two that calls into `src/mitoma/`.
+- All branding switches are in `src/mitoma/MitomaBrand.cs`.
+- English text is rebranded by `tools/mitoma/rebrand_text.py` (edits
+  `locale/en.po`, safe to re-run). Add wording changes there, not by hand.
+  Only English is loaded (`project.godot` → `locale/translations`).
+- Logos and icons were replaced **in place** (same file names as Thrive's).
+  `tools/mitoma/make_placeholder_logo.py` redraws the placeholders.
+- New code files get Brennan's two-line header. Never add it to, or remove
+  notices from, Thrive's files.
+- Anything MITOMA adds that a player reads uses imperial units. Thrive's
+  existing scientific units stay as they are in Pass 1.
+- Branch per milestone (`m2-ui-reskin`, …), merge to `main` when verified.
+  `master` mirrors upstream Thrive — don't commit to it.
+
+## Working without booting the whole game
+
+- `tests/` is MITOMA's sandbox (Thrive's tests are in `test/`). It is
+  excluded from exports.
+- `tests/tools/ScreenshotRunner.tscn -- <scene> <seconds> <name>` opens one
+  scene, saves a PNG to `tests/tools/shots/` and quits.
+- `tests/perf/BenchmarkRunner.tscn -- <label>` runs the microbe benchmark
+  unattended and saves the result.
+- `src/stage_starters/*.tscn` jump straight into a stage or editor.
+- After C# edits: `dotnet build Thrive.sln`. After replacing an asset:
+  `godot --headless --import --path .`
+
+## Gotchas
+
+- Thrive's source files are UTF-8 with BOM and CRLF. Preserve both.
+- User data is `%APPDATA%\MITOMA`. Never point it back at `Thrive`.
+- The game never contacts Thrive's servers: news feed, social links, bug
+  report and translation links are off via `MitomaBrand`. Keep it that way.

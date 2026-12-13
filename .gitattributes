@@ -38,3 +38,9 @@ project.godot text eol=lf
 *.jpeg filter=lfs diff=lfs merge=lfs -text
 *.ogv filter=lfs diff=lfs merge=lfs -text
 *.res filter=lfs diff=lfs merge=lfs -text
+
+# MITOMA: replaced assets are stored in plain git, not on Thrive's LFS server
+assets/misc/thrive_logo_big.png -filter -diff -merge binary
+assets/misc/icon.png -filter -diff -merge binary
+assets/misc/icon.ico -filter -diff -merge binary
+assets/textures/gui/logo_small.png -filter -diff -merge binary

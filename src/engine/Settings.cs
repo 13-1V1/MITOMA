@@ -489,7 +489,7 @@ public class Settings
     ///   any videos as they need to be able to be skipped due to a rare Godot engine crash when playing them.
     /// </summary>
     [JsonProperty]
-    public SettingValue<bool> PlayIntroVideo { get; private set; } = new(true);
+    public SettingValue<bool> PlayIntroVideo { get; private set; } = new(false);
 
     /// <summary>
     ///   When true, the microbe intro is played on a new game
@@ -538,13 +538,13 @@ public class Settings
     ///   Enables online news feed
     /// </summary>
     [JsonProperty]
-    public SettingValue<bool> ThriveNewsFeedEnabled { get; private set; } = new(true);
+    public SettingValue<bool> ThriveNewsFeedEnabled { get; private set; } = new(false);
 
     /// <summary>
     ///   Enables showing new patch notes when the game is updated
     /// </summary>
     [JsonProperty]
-    public SettingValue<bool> ShowNewPatchNotes { get; private set; } = new(true);
+    public SettingValue<bool> ShowNewPatchNotes { get; private set; } = new(false);
 
     /// <summary>
     ///   If false, the username will be set to System username

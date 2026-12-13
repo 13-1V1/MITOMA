@@ -1,0 +1,121 @@
+# Created by: Brennan Meyer with use of Claude Code 12/12/2026 Santa Clarita, CA
+# brennanmmeyer@gmail.com
+#
+# Rewrites the English game text (locale/en.po) so the player sees MITOMA
+# instead of Thrive. Safe to run again after pulling new text from upstream:
+#   python tools/mitoma/rebrand_text.py
+#
+# Only the visible text (msgstr) changes. Translation keys, markup tags such
+# as [thrive:compound] and link targets such as thriveopedia:nucleus are code
+# and are left alone. The word "thrive" in lower case is the ordinary verb and
+# is left alone too.
+import io
+import re
+import sys
+
+PO_PATH = "locale/en.po"
+GAME = "MITOMA"
+ENCYCLOPEDIA = "Codex"
+
+# Text that talks about the real Thrive project or its team. A blind swap
+# would make false claims about MITOMA, so these get written out by hand.
+OVERRIDES = {
+    "EASTEREGG_MESSAGE_6": "Fun Fact: MITOMA is built on Thrive, an open source game by Revolutionary Games Studio.",
+    "EASTEREGG_MESSAGE_8": "Fun Fact: every cell you tear open was somebody's best attempt at staying alive.",
+    "EASTEREGG_MESSAGE_9": "Fun Fact: MITOMA is made with the open source Godot engine, and all the game code can be "
+    "viewed online.",
+    "EASTEREGG_MESSAGE_17": "Fun Fact: the Amoeba hunts and catches prey with 'legs' made of cytoplasm called "
+    "pseudopods.",
+    "COMMUNITY_FORUM_BUTTON_TOOLTIP": "Community forum of Thrive, the game MITOMA is based on",
+    "YOU_CAN_MAKE_PULL_REQUEST": "MITOMA is an open source project based on Thrive by Revolutionary Games Studio.",
+    "YOU_CAN_SUPPORT_THRIVE_ON_PATREON": "MITOMA is based on Thrive. You can support Thrive's development on Patreon.",
+    "CHANGE_GPU_IN_LAUNCHER": "The GPU used is chosen by your graphics driver settings",
+    "SHOW_WEB_NEWS_FEED": "Show news feed (not available in MITOMA)",
+    "BY_REVOLUTIONARY_GAMES": "Based on Thrive by Revolutionary Games Studio",
+    "DEVELOPERS": "Thrive Developers",
+    "DEVELOPMENT_SUPPORTED_BY": "MITOMA by Brennan Meyer  |  Thrive development supported by "
+    "Revolutionary Games Studio ry",
+    "LICENSES_COVERING_THRIVE": "Licenses covering MITOMA and Thrive, the game it is based on, are shown here",
+}
+
+# Sentences to cut out of otherwise fine text.
+REMOVALS = [
+    " Or, if you share your save with the Thrive developers, the data might be fixable.",
+]
+
+PROTECTED = re.compile(r"\[/?thrive:[^\]]*\]|thrive://[^\s\[\]\"\\]*|thriveopedia:[A-Za-z0-9_/]+")
+
+
+def rebrand(text):
+    for cut in REMOVALS:
+        text = text.replace(cut, "")
+
+    kept = []
+
+    def stash(match):
+        kept.append(match.group(0))
+        return "\x00%d\x00" % (len(kept) - 1)
+
+    text = PROTECTED.sub(stash, text)
+    text = re.sub(r"\b[Tt]he Thriveopedia\b", lambda m: m.group(0)[:4] + ENCYCLOPEDIA, text)
+    text = text.replace("Thriveopedia", ENCYCLOPEDIA)
+    text = re.sub(r"\bThrive Launcher\b", GAME, text)
+    text = re.sub(r"\bThrive\b", GAME, text)
+    return re.sub("\x00(\\d+)\x00", lambda m: kept[int(m.group(1))], text)
+
+
+def po_escape(text):
+    return text.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
+
+
+def main():
+    source = io.open(PO_PATH, encoding="utf-8", newline="").read()
+    newline = "\r\n" if "\r\n" in source else "\n"
+    entries = source.split(newline + newline)
+    changed = 0
+
+    for index, entry in enumerate(entries):
+        lines = entry.split(newline)
+        key = None
+        start = None
+        for i, line in enumerate(lines):
+            if line.startswith('msgid "'):
+                key = line[7:-1]
+            elif line.startswith('msgstr "'):
+                start = i
+                break
+
+        if not key or start is None:
+            continue
+
+        if key in OVERRIDES:
+            new_lines = lines[:start] + ['msgstr "%s"' % po_escape(OVERRIDES[key])]
+        else:
+            new_lines = lines[:start] + [
+                line if not (line.startswith('"') or line.startswith('msgstr "')) else rebrand_line(line)
+                for line in lines[start:]
+            ]
+
+        if new_lines != lines:
+            changed += 1
+            entries[index] = newline.join(new_lines)
+
+    io.open(PO_PATH, "w", encoding="utf-8", newline="").write((newline + newline).join(entries))
+    print("entries changed: %d" % changed)
+
+    left = []
+    for entry in entries:
+        body = entry[entry.find("msgstr"):] if "msgstr" in entry and 'msgid ""' not in entry.split(newline)[-2:] else ""
+        if re.search(r"\bThrive", PROTECTED.sub("", body)):
+            left.append(entry.split(newline)[0][:80])
+    print("entries still naming Thrive (expected: credits to the original game): %d" % len(left))
+    return 0
+
+
+def rebrand_line(line):
+    prefix = 'msgstr "' if line.startswith('msgstr "') else '"'
+    return prefix + rebrand(line[len(prefix):-1]) + '"'
+
+
+if __name__ == "__main__":
+    sys.exit(main())

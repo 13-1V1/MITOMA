@@ -113,7 +113,7 @@ public partial class ThriveFeedDisplayer : VBoxContainer
 
     public void CheckStartFetchNews(bool redoIfReady = false)
     {
-        if (Settings.Instance.ThriveNewsFeedEnabled)
+        if (MitomaBrand.THRIVE_NEWS_FEED_ALLOWED && Settings.Instance.ThriveNewsFeedEnabled)
         {
             if (!redoIfReady && itemsCreated)
                 return;

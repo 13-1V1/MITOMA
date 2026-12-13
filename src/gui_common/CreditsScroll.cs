@@ -398,9 +398,10 @@ public partial class CreditsScroll : Control
 
         // This is purposefully not translatable
         var extraLicenseInfo = CreateDynamicPart(offset,
-            "Godot and other license texts should have been provided along with this copy of Thrive\n" +
-            "if not, please visit our Github at \nhttps://github.com/Revolutionary-Games/Thrive/tree/master/doc " +
-            "to find the licenses.\n\nThrive assets are licensed under the\n" +
+            "Godot and other license texts should have been provided along with this copy of MITOMA\n" +
+            "if not, please visit our Github at \nhttps://github.com/13-1V1/MITOMA/tree/main/doc " +
+            "to find the licenses.\n\nMITOMA is based on Thrive by Revolutionary Games Studio.\n" +
+            "Thrive assets are licensed under the\n" +
             "Creative Commons Attribution-ShareAlike 3.0 Unported License");
 
         offset += (int)extraLicenseInfo.Height + OffsetBeforeNextDynamicPart;

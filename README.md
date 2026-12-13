@@ -1,3 +1,42 @@
+MITOMA
+======
+
+**MITOMA** (MIcro TO MAcro) is a dark evolution game: deep-sea documentary
+footage of things that shouldn't exist. You start as a single cell and work
+up from there.
+
+**MITOMA is based on [Thrive](https://github.com/Revolutionary-Games/Thrive)
+by Revolutionary Games Studio.** It is a modified version of Thrive 2.0.0 and
+is not made, endorsed or supported by the Thrive team. Please don't send
+MITOMA bug reports to them.
+
+### Modification notice
+
+This repository is a modified copy of Thrive, forked from the `v2.0.0` tag.
+Changes by Brennan Meyer began on December 12, 2026. The full list of changes
+is the git history of the `main` branch after tag `v2.0.0`.
+
+### Licenses
+
+- Code: GPLv3, same as Thrive, including the exception text in
+  [LICENSE.txt](LICENSE.txt). The source for any released build is this
+  repository.
+- Thrive's art, music and sound: Creative Commons Attribution-ShareAlike 3.0,
+  by Revolutionary Games Studio and its contributors (see
+  [assets/LICENSE.txt](assets/LICENSE.txt) and [assets/README.txt](assets/README.txt)).
+  Modified versions of those assets stay under the same license.
+- Assets added for MITOMA are listed one by one in
+  [ASSET_LICENSES.md](ASSET_LICENSES.md).
+
+### Building
+
+See [docs/SETUP.md](docs/SETUP.md). A map of the code is in
+[docs/CODEMAP.md](docs/CODEMAP.md).
+
+---
+
+The rest of this file is Thrive's original README, kept for reference.
+
 Thrive
 ======
 

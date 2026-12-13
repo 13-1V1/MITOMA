@@ -685,6 +685,12 @@ public partial class OptionsMenu : ControlWithInput
 
         elementItemSelectionsInitialized = true;
 
+        // MITOMA: no Thrive news feed, patch notes or translation site
+        webFeedsEnabled.Visible = MitomaBrand.THRIVE_NEWS_FEED_ALLOWED;
+        showNewPatchNotes.Visible = MitomaBrand.THRIVE_NEWS_FEED_ALLOWED;
+        if (!MitomaBrand.SHOW_THRIVE_COMMUNITY_LINKS)
+            FindChild("TranslationSiteButton", true, false)?.Set(CanvasItem.PropertyName.Visible, false);
+
         RefreshDisplayCache();
         DisplayDisplayList();
         LoadLanguages();
