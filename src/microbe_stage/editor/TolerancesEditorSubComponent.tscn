@@ -32,7 +32,7 @@ font_size = 12
 font_color = Color(1, 0, 0, 1)
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_xmghy"]
-color = Color(0.439216, 0.623529, 0.623529, 1)
+color = Color(0.478431, 0.521569, 0.466667, 1)
 thickness = 5
 
 [sub_resource type="LabelSettings" id="LabelSettings_jstjb"]
@@ -41,7 +41,7 @@ font_size = 12
 font_color = Color(1, 0, 0, 1)
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_fy504"]
-color = Color(0.4392157, 0.62352943, 0.62352943, 1)
+color = Color(0.478431, 0.521569, 0.466667, 1)
 thickness = 5
 
 [node name="TolerancesEditorSubComponent" type="VBoxContainer" unique_id=1336617322 node_paths=PackedStringArray("temperatureToolTipContainer", "pressureToolTipContainer", "oxygenResistanceToolTipContainer", "uvResistanceToolTipContainer", "temperatureSlider", "temperatureToleranceRangeSlider", "pressureSlider", "pressureToleranceRangeSlider", "oxygenResistanceSlider", "oxygenResistanceSpacer", "uvResistanceSlider", "uvResistanceSpacer", "temperatureMinLabel", "temperatureMaxLabel", "temperatureToleranceLabel", "temperatureModifierLabel", "temperatureRangeDisplay", "temperatureLabelContainer", "pressureMinLabel", "pressureMaxLabel", "pressureToleranceLabel", "pressureModifierLabel", "pressureRangeDisplay", "pressureLabelContainer", "oxygenResistanceModifierLabel", "oxygenResistanceTotalLabel", "oxygenResistanceOsmoregulationCostLabelContainer", "oxygenResistanceOsmoregulationCostLabel", "oxygenResistanceRangeDisplay", "oxygenResistanceLabelContainer", "uvResistanceModifierLabel", "uvResistanceTotalLabel", "uvResistanceOsmoregulationCostLabelContainer", "uvResistanceOsmoregulationCostLabel", "uvResistanceRangeDisplay", "uvResistanceLabelContainer")]

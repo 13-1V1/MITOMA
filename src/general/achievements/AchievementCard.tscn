@@ -6,7 +6,7 @@
 [ext_resource type="LabelSettings" uid="uid://dvqx73nhtr0y2" path="res://src/gui_common/fonts/Body-Regular-Small.tres" id="3_6dulk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6dulk"]
-bg_color = Color(0.0666667, 0.168627, 0.211765, 1)
+bg_color = Color(0.054902, 0.0823529, 0.0745098, 1)
 border_color = Color(0, 0, 0, 1)
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
@@ -18,7 +18,7 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_423v7"]
-bg_color = Color(0.0666667, 1, 0.835294, 1)
+bg_color = Color(0.760784, 0.721569, 0.352941, 1)
 border_width_bottom = 3
 border_color = Color(0, 0, 0, 1)
 corner_radius_top_left = 3

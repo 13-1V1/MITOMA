@@ -17,14 +17,14 @@ border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.0666667, 0.6, 0.537255, 1)
+border_color = Color(0.184314, 0.352941, 0.321569, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="2"]
-bg_color = Color(0, 0.435294, 0.52549, 0.27451)
+bg_color = Color(0.117647, 0.227451, 0.2, 0.27451)
 
 [node name="SaveListItem" type="PanelContainer" unique_id=1773606846 node_paths=PackedStringArray("saveNameLabel", "screenshot", "version", "versionWarning", "type", "createdAt", "createdBy", "createdOnPlatform", "tags", "description", "loadButton", "highlightPanel")]
 offset_right = 838.0
