@@ -45,22 +45,20 @@ func _ready() -> void:
 func _make_dome(radius: float, height: float, steps: int) -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	# Rings x spokes (polar grid) so the rim is a smooth circle.
+	var spokes := steps * 3
 	var pts := []
-	for zi in steps + 1:
-		var row := []
-		for xi in steps + 1:
-			var x := (xi / float(steps)) * 2.0 - 1.0
-			var z := (zi / float(steps)) * 2.0 - 1.0
-			var r := minf(sqrt(x * x + z * z), 1.0)
-			var y := height * sqrt(maxf(1.0 - r * r, 0.0))
-			row.append(Vector3(x * radius, y, z * radius))
-		pts.append(row)
-	for zi in steps:
-		for xi in steps:
-			var quad := [pts[zi][xi], pts[zi][xi + 1], pts[zi + 1][xi + 1], pts[zi + 1][xi]]
-			var centre: Vector3 = (quad[0] + quad[2]) * 0.5
-			if Vector2(centre.x, centre.z).length() > radius:
-				continue
+	for ri in steps + 1:
+		var r := ri / float(steps)
+		var y := height * sqrt(maxf(1.0 - r * r, 0.0))
+		var ring := []
+		for si in spokes + 1:
+			var a := TAU * si / float(spokes)
+			ring.append(Vector3(cos(a) * r * radius, y, sin(a) * r * radius))
+		pts.append(ring)
+	for ri in steps:
+		for si in spokes:
+			var quad := [pts[ri][si], pts[ri + 1][si], pts[ri + 1][si + 1], pts[ri][si + 1]]
 			for idx in [0, 1, 2, 0, 2, 3]:
 				var p: Vector3 = quad[idx]
 				st.set_uv(Vector2(p.x / radius * 0.5 + 0.5, p.z / radius * 0.5 + 0.5))
