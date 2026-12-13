@@ -1,0 +1,24 @@
+Order (1 s gap between sounds; reel boosted +6 dB for listening):
+1. gui/button-hover-click
+2. gui/click_place_success
+3. gui/click_place_blocked
+4. gui/achievementSound
+5. microbe-collision
+6. microbe-movement-1
+7. microbe-movement-2
+8. microbe-movement-3
+9. microbe-movement-ambience
+10. microbe-pickup-organelle
+11. binding
+12. engulfment
+13. reproduction
+14. microbe-release-toxin
+15. microbe-release-toxin-low
+16. microbe-slime-jet
+17. pilus_puncture_stab
+18. microbe-toxin-damage
+19. microbe-ice-damage
+20. microbe-atp-damage
+21. microbe-death
+22. microbe-death-2
+Then 20 s of each ambience bed: microbe-ambience, microbe-ambience2, microbe-ambience-3, ice-groans-ambience, underwater-explosions-ambience

@@ -22,6 +22,7 @@ GEN = ROOT / "assets/mitoma/source/audio"             # generated sources (kept)
 
 SFX_DIR = "assets/sounds/soundeffects/"
 PEAK_CAP_DB = -1.0
+MAX_LENGTH_RATIO = 1.4  # new sound may run at most 40% longer than Thrive's
 
 # Thrive file -> (source, speed, lowpass Hz or 0, extra ffmpeg filter)
 # speed < 1 = slower and lower, like slowing a tape.
@@ -32,6 +33,25 @@ SOUNDS = {
     "gui/click_place_blocked.ogg": (UI_PACK / "Retro11.wav", 0.75, 2500, ""),
     "gui/achievementSound.ogg": (UI_PACK / "Modern16.wav", 0.7, 4000,
                                  "aecho=0.8:0.5:300:0.3"),
+    # Creatures: generated with Stable Audio Open (gen_sfx_stable_audio.py).
+    "binding.ogg": (GEN / "binding.wav", 1.0, 4500, ""),
+    "engulfment.ogg": (GEN / "engulfment.wav", 1.0, 4000, ""),
+    "microbe-atp-damage.ogg": (GEN / "microbe-atp-damage.wav", 1.0, 3500, ""),
+    "microbe-collision.ogg": (GEN / "microbe-collision.wav", 1.0, 3500, ""),
+    "microbe-death.ogg": (GEN / "microbe-death.wav", 1.0, 5000, ""),
+    "microbe-death-2.ogg": (GEN / "microbe-death-2.wav", 1.0, 5000, ""),
+    "microbe-ice-damage.ogg": (GEN / "microbe-ice-damage.wav", 1.0, 7000, ""),
+    "microbe-movement-1.ogg": (GEN / "microbe-movement-1.wav", 1.0, 3000, ""),
+    "microbe-movement-2.ogg": (GEN / "microbe-movement-2.wav", 1.0, 3000, ""),
+    "microbe-movement-3.ogg": (GEN / "microbe-movement-3.wav", 1.0, 3000, ""),
+    "microbe-movement-ambience.ogg": (GEN / "microbe-movement-ambience.wav", 1.0, 2500, ""),
+    "microbe-pickup-organelle.ogg": (GEN / "microbe-pickup-organelle.wav", 1.0, 5000, ""),
+    "microbe-release-toxin.ogg": (GEN / "microbe-release-toxin.wav", 1.0, 5000, ""),
+    "microbe-release-toxin-low.ogg": (GEN / "microbe-release-toxin-low.wav", 1.0, 4000, ""),
+    "microbe-slime-jet.ogg": (GEN / "microbe-slime-jet.wav", 1.0, 5000, ""),
+    "microbe-toxin-damage.ogg": (GEN / "microbe-toxin-damage.wav", 1.0, 6000, ""),
+    "pilus_puncture_stab.ogg": (GEN / "pilus_puncture_stab.wav", 1.0, 6000, ""),
+    "reproduction.ogg": (GEN / "reproduction.wav", 1.0, 5000, ""),
 }
 
 
@@ -87,10 +107,16 @@ def build(rel, source, speed, lowpass, extra):
                             capture_output=True, check=True).stdout
     x = np.frombuffer(shaped, np.float32).reshape(-1, ch).copy()
 
-    # Trim trailing near-silence, then match loudness and cap the peak.
+    # Trim near-silence at both ends, cap length near Thrive's (the game's
+    # timing was tuned to it), then match loudness and cap the peak.
     mono = np.abs(x).max(axis=1)
-    last = np.nonzero(mono > mono.max() * 0.002)[0]
-    x = x[: last[-1] + 1] if len(last) else x
+    keep = np.nonzero(mono > mono.max() * 0.002)[0]
+    x = x[keep[0]: keep[-1] + 1] if len(keep) else x
+    max_len = max(int(len(ref) * MAX_LENGTH_RATIO), int(0.25 * 44100))
+    if len(x) > max_len:
+        x = x[:max_len].copy()
+        fade = min(int(0.08 * 44100), max_len // 3)
+        x[-fade:] *= np.linspace(1, 0, fade)[:, None]
     gain = active_rms(ref) / max(active_rms(x), 1e-9)
     x *= gain
     cap = 10 ** (PEAK_CAP_DB / 20)

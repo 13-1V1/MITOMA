@@ -1,0 +1,146 @@
+{
+  "binding": {
+    "prompt": "two wet membranes slowly fusing together, viscous sticky squelch, suction, muffled underwater recording, close-up, organic, no music. Avoid: music, melody, voices, speech, singing, beeps, electronic, synth",
+    "seconds": 4,
+    "seed": 11,
+    "steps": 100,
+    "cfg": 7.0,
+    "model": "stabilityai/stable-audio-open-1.0"
+  },
+  "engulfment": {
+    "prompt": "wet gulping slurp, soft flesh swallowing something whole, viscous suction, muffled underwater recording, close-up, organic, no music. Avoid: music, melody, voices, speech, singing, beeps, electronic, synth",
+    "seconds": 4,
+    "seed": 12,
+    "steps": 100,
+    "cfg": 7.0,
+    "model": "stabilityai/stable-audio-open-1.0"
+  },
+  "microbe-atp-damage": {
+    "prompt": "low wet organic throb, energy draining, deflating groan of flesh, muffled underwater recording, close-up, organic, no music. Avoid: music, melody, voices, speech, singing, beeps, electronic, synth",
+    "seconds": 2,
+    "seed": 13,
+    "steps": 100,
+    "cfg": 7.0,
+    "model": "stabilityai/stable-audio-open-1.0"
+  },
+  "microbe-collision": {
+    "prompt": "soft rubbery wet flesh bump, small squish, muffled underwater recording, close-up, organic, no music. Avoid: music, melody, voices, speech, singing, beeps, electronic, synth",
+    "seconds": 1,
+    "seed": 14,
+    "steps": 100,
+    "cfg": 7.0,
+    "model": "stabilityai/stable-audio-open-1.0"
+  },
+  "microbe-death": {
+    "prompt": "wet flesh tearing and bursting, gory splatter of fluid, muffled underwater recording, close-up, organic, no music. Avoid: music, melody, voices, speech, singing, beeps, electronic, synth",
+    "seconds": 4,
+    "seed": 15,
+    "steps": 100,
+    "cfg": 7.0,
+    "model": "stabilityai/stable-audio-open-1.0"
+  },
+  "microbe-death-2": {
+    "prompt": "organic sac rupturing, gurgling burst and gush of thick fluid, muffled underwater recording, close-up, organic, no music. Avoid: music, melody, voices, speech, singing, beeps, electronic, synth",
+    "seconds": 5,
+    "seed": 16,
+    "steps": 100,
+    "cfg": 7.0,
+    "model": "stabilityai/stable-audio-open-1.0"
+  },
+  "microbe-ice-damage": {
+    "prompt": "ice crystals cracking through frozen flesh, crunchy brittle crackle, muffled underwater recording, close-up, organic, no music. Avoid: music, melody, voices, speech, singing, beeps, electronic, synth",
+    "seconds": 1,
+    "seed": 17,
+    "steps": 100,
+    "cfg": 7.0,
+    "model": "stabilityai/stable-audio-open-1.0"
+  },
+  "microbe-movement-1": {
+    "prompt": "slimy tail swishing through water, wet whoosh, muffled underwater recording, close-up, organic, no music. Avoid: music, melody, voices, speech, singing, beeps, electronic, synth",
+    "seconds": 2,
+    "seed": 18,
+    "steps": 100,
+    "cfg": 7.0,
+    "model": "stabilityai/stable-audio-open-1.0"
+  },
+  "microbe-movement-2": {
+    "prompt": "short wet slimy swish through water, muffled underwater recording, close-up, organic, no music. Avoid: music, melody, voices, speech, singing, beeps, electronic, synth",
+    "seconds": 1,
+    "seed": 19,
+    "steps": 100,
+    "cfg": 7.0,
+    "model": "stabilityai/stable-audio-open-1.0"
+  },
+  "microbe-movement-3": {
+    "prompt": "quick soft wet flick through water, muffled underwater recording, close-up, organic, no music. Avoid: music, melody, voices, speech, singing, beeps, electronic, synth",
+    "seconds": 1,
+    "seed": 20,
+    "steps": 100,
+    "cfg": 7.0,
+    "model": "stabilityai/stable-audio-open-1.0"
+  },
+  "microbe-movement-ambience": {
+    "prompt": "continuous soft wet churning of a small creature swimming, muffled underwater recording, close-up, organic, no music. Avoid: music, melody, voices, speech, singing, beeps, electronic, synth",
+    "seconds": 3,
+    "seed": 21,
+    "steps": 100,
+    "cfg": 7.0,
+    "model": "stabilityai/stable-audio-open-1.0"
+  },
+  "microbe-pickup-organelle": {
+    "prompt": "small wet squelchy pop, organic absorb, muffled underwater recording, close-up, organic, no music. Avoid: music, melody, voices, speech, singing, beeps, electronic, synth",
+    "seconds": 1,
+    "seed": 22,
+    "steps": 100,
+    "cfg": 7.0,
+    "model": "stabilityai/stable-audio-open-1.0"
+  },
+  "microbe-release-toxin": {
+    "prompt": "short sharp wet spit, squirt of liquid, muffled underwater recording, close-up, organic, no music. Avoid: music, melody, voices, speech, singing, beeps, electronic, synth",
+    "seconds": 1,
+    "seed": 23,
+    "steps": 100,
+    "cfg": 7.0,
+    "model": "stabilityai/stable-audio-open-1.0"
+  },
+  "microbe-release-toxin-low": {
+    "prompt": "short soft wet spit, small squirt, muffled underwater recording, close-up, organic, no music. Avoid: music, melody, voices, speech, singing, beeps, electronic, synth",
+    "seconds": 1,
+    "seed": 24,
+    "steps": 100,
+    "cfg": 7.0,
+    "model": "stabilityai/stable-audio-open-1.0"
+  },
+  "microbe-slime-jet": {
+    "prompt": "thick mucus squirting jet, slimy spray, muffled underwater recording, close-up, organic, no music. Avoid: music, melody, voices, speech, singing, beeps, electronic, synth",
+    "seconds": 1,
+    "seed": 25,
+    "steps": 100,
+    "cfg": 7.0,
+    "model": "stabilityai/stable-audio-open-1.0"
+  },
+  "microbe-toxin-damage": {
+    "prompt": "acid sizzling on wet flesh, hissing burn, muffled underwater recording, close-up, organic, no music. Avoid: music, melody, voices, speech, singing, beeps, electronic, synth",
+    "seconds": 1,
+    "seed": 26,
+    "steps": 100,
+    "cfg": 7.0,
+    "model": "stabilityai/stable-audio-open-1.0"
+  },
+  "pilus_puncture_stab": {
+    "prompt": "sharp wet stab puncturing flesh, quick, muffled underwater recording, close-up, organic, no music. Avoid: music, melody, voices, speech, singing, beeps, electronic, synth",
+    "seconds": 1,
+    "seed": 27,
+    "steps": 100,
+    "cfg": 7.0,
+    "model": "stabilityai/stable-audio-open-1.0"
+  },
+  "reproduction": {
+    "prompt": "wet organic tissue splitting in two, short squelch, muffled underwater recording, close-up, organic, no music. Avoid: music, melody, voices, speech, singing, beeps, electronic, synth",
+    "seconds": 1,
+    "seed": 28,
+    "steps": 100,
+    "cfg": 7.0,
+    "model": "stabilityai/stable-audio-open-1.0"
+  }
+}
