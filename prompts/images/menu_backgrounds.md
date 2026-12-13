@@ -1,5 +1,9 @@
 # Main menu backgrounds (2D fallback)
 
+**Status:** generated in Gemini (web, via Chrome) on 12/13/2026 and
+installed. Prompts below plus "widescreen 16:9 landscape, highest
+resolution" and the layout rule were what was sent.
+
 - **Purpose:** still images behind the main menu when the 3D menu
   background is off (Options → Graphics, or low-end PCs). They replace
   Thrive's `assets/textures/gui/BG_Menu01.png`, `BG_Menu02.png` and
