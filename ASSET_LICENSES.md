@@ -16,6 +16,8 @@ Allowed licenses for new assets: **CC0, CC-BY, CC-BY-SA**. No NC, no ND.
 | `assets/textures/gui/bevel/*.svg` (UI controls; not `Patch*.svg`) | Thrive's checkbox, radio, slider, button icons, recolored to the MITOMA palette. | Thrive assets, recolored by `tools/mitoma/reskin_ui.py` | Revolutionary Games Studio; recolor Brennan Meyer | CC-BY-SA 3.0 |
 | `assets/models/menu_backgrounds/MainMenuScene2.tscn`, `MainMenuScene3.tscn` | Thrive's vent scenes, relit darker (lighting values only). | `tools/mitoma/reskin_menu_bg.py` | Revolutionary Games Studio; changes Brennan Meyer | CC-BY-SA 3.0 |
 | `assets/textures/gui/BG_Menu01.png`, `BG_Menu02.png`, `BG_Menu03.png` | Main menu 2D backgrounds (vent field, microscope slide, hot vents), 2720x1530. Replace Thrive's at the same paths. | Generated with Google Gemini (gemini.google.com) from `prompts/images/menu_backgrounds.md`, 12/13/2026 | Brennan Meyer (AI-generated) | CC-BY-SA 3.0 — pending Gemini terms check |
+| `assets/mitoma/source/membranes/*.jpg` (12) | Source art for the six membrane types, healthy and damaged, 2048x2048 grayscale discs. | Generated with Google Gemini (gemini.google.com), 12/13/2026 | Brennan Meyer (AI-generated) | CC-BY-SA 3.0 — pending Gemini terms check |
+| `assets/mitoma/textures/membranes/*.png` (18) | Membrane albedo, damaged and normal maps (1024x1024) used in game instead of Thrive's. | Built from the sources above by `tools/mitoma/make_membranes.py` (normals baked from the art; silica and cellulose damage borrow chitin/single crack lines) | Brennan Meyer | CC-BY-SA 3.0 — pending Gemini terms check |
 
 Notes:
 - The logo text uses the Jura font already shipped with Thrive

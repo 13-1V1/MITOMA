@@ -105,6 +105,9 @@ void fragment(){
     ALBEDO = final.rgb;
     ALPHA = fresnel((2.0f + clamp(1.5f * wigglyNess, 0.0f, 1.0f)), adjustedNormals, adjustedView) * round(cutoff);
     METALLIC = 0.0f;
-    ROUGHNESS = 0.5f;
+    // MITOMA: wet, slick membranes (Thrive: 0.5, no clearcoat)
+    ROUGHNESS = 0.22f;
+    CLEARCOAT = 0.6f;
+    CLEARCOAT_ROUGHNESS = 0.1f;
     SPECULAR = 1.0f;
 }
