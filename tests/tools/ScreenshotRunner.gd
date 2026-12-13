@@ -3,7 +3,7 @@
 #
 # Opens one scene, waits, saves a screenshot to tests/tools/shots/ and quits.
 # Launch with:
-#   godot --path . res://tests/tools/ScreenshotRunner.tscn -- <scene> <seconds> <name>
+#   godot --path . res://tests/tools/ScreenshotRunner.tscn -- <scene> <seconds> <name> [node_to_hide]
 extends Node
 
 const SHOTS_DIR := "res://tests/tools/shots"
@@ -39,7 +39,23 @@ func _start() -> void:
 	await RenderingServer.frame_post_draw
 
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(SHOTS_DIR))
-	var path := "%s/%s.png" % [SHOTS_DIR, shot_name]
+	_save(shot_name)
+
+	# Optional 4th arg: a node name to hide for a second, "without" shot of
+	# the same moment (before/after comparisons).
+	if args.size() > 3:
+		var node := tree.root.find_child(args[3], true, false)
+		if node is CanvasItem:
+			(node as CanvasItem).visible = false
+			await RenderingServer.frame_post_draw
+			await RenderingServer.frame_post_draw
+			_save(shot_name + "_without")
+		else:
+			print("SCREENSHOT: node not found to hide: ", args[3])
+	tree.quit()
+
+
+func _save(name: String) -> void:
+	var path := "%s/%s.png" % [SHOTS_DIR, name]
 	get_viewport().get_texture().get_image().save_png(path)
 	print("SCREENSHOT SAVED: ", path)
-	tree.quit()

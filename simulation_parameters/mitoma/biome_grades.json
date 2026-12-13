@@ -1,0 +1,15 @@
+{
+  "default": { "Tint": [0.85, 1.0, 0.95], "Exposure": 0.97, "Saturation": 0.72, "Contrast": 1.07 },
+  "ocean": { "Tint": [0.82, 1.0, 0.95], "Exposure": 1.0, "Saturation": 0.75, "Contrast": 1.06 },
+  "coastal": { "Tint": [0.85, 1.0, 0.88], "Exposure": 1.0, "Saturation": 0.72, "Contrast": 1.06 },
+  "tidepool": { "Tint": [0.95, 1.0, 0.8], "Exposure": 1.0, "Saturation": 0.72, "Contrast": 1.06 },
+  "estuary": { "Tint": [0.9, 0.95, 0.75], "Exposure": 0.94, "Saturation": 0.65, "Contrast": 1.07 },
+  "mesopelagic": { "Tint": [0.75, 0.95, 1.0], "Exposure": 0.87, "Saturation": 0.65, "Contrast": 1.09 },
+  "bathypelagic": { "Tint": [0.7, 0.85, 0.95], "Exposure": 0.8, "Saturation": 0.6, "Contrast": 1.1 },
+  "abyssopelagic": { "Tint": [0.72, 0.72, 0.9], "Exposure": 0.74, "Saturation": 0.55, "Contrast": 1.11 },
+  "seafloor": { "Tint": [0.82, 0.86, 0.8], "Exposure": 0.82, "Saturation": 0.6, "Contrast": 1.09 },
+  "vent": { "Tint": [1.05, 0.78, 0.7], "Exposure": 0.92, "Saturation": 0.8, "Contrast": 1.1 },
+  "cave": { "Tint": [0.8, 0.8, 0.9], "Exposure": 0.74, "Saturation": 0.55, "Contrast": 1.1 },
+  "iceshelf": { "Tint": [0.8, 0.95, 1.0], "Exposure": 0.97, "Saturation": 0.55, "Contrast": 1.06 },
+  "banana": { "Tint": [1.0, 1.0, 0.8], "Exposure": 1.0, "Saturation": 0.8, "Contrast": 1.05 }
+}

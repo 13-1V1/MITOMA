@@ -691,6 +691,9 @@ public partial class OptionsMenu : ControlWithInput
         if (!MitomaBrand.SHOW_THRIVE_COMMUNITY_LINKS)
             FindChild("TranslationSiteButton", true, false)?.Set(CanvasItem.PropertyName.Visible, false);
 
+        // MITOMA: look toggles (grade, vignette, grain, caustics)
+        MitomaOptions.AddTo(this);
+
         RefreshDisplayCache();
         DisplayDisplayList();
         LoadLanguages();
