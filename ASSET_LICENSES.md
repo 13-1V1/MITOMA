@@ -21,6 +21,8 @@ Allowed licenses for new assets: **CC0, CC-BY, CC-BY-SA**. No NC, no ND.
 | `assets/mitoma/textures/gore/kenney_smoke_04.png`, `kenney_dirt_02.png`, `kenney_circle_05.png` | Death-burst particles (blood cloud, torn tissue, droplets), tinted in the material. | Kenney Particle Pack 1.1 (kenney.nl), from Brennan's asset library; license copy in the same folder | Kenney Vleugels | CC0 |
 | `assets/textures/single_hex.png`, `single_hex_invalid.png` (replaced in place) | Editor hex tiles (valid / blocked), recolored with tissue grain. | Thrive's originals, reworked by `tools/mitoma/make_editor_hexes.py` | Revolutionary Games Studio; changes by MITOMA | CC-BY-SA 3.0 |
 | `assets/mitoma/materials/EditorArrow_0.tres`, `_1.tres` | Bile-green editor direction arrow. | Copies of Thrive's arrow materials, recolored | Revolutionary Games Studio; changes by MITOMA | CC-BY-SA 3.0 |
+| `assets/sounds/soundeffects/microbe-ambience.ogg`, `microbe-ambience2.ogg`, `microbe-ambience-3.ogg`, `ice-groans-ambience.ogg`, `underwater-explosions-ambience.ogg` (replaced in place) | Under-water ambience beds. | NOX Essentials (Nature, São Miguel Flows, Iceland Flows), from Brennan's asset library; layered/pitched by `tools/mitoma/make_ambience.py` | Nox Sound | CC0 |
+| `assets/sounds/soundeffects/gui/button-hover-click.ogg`, `click_place_success.ogg`, `click_place_blocked.ogg`, `achievementSound.ogg` (replaced in place) | Menu / editor clicks. | Universal UI Soundpack (Modern3, Modern4, Retro11, Modern16), from Brennan's asset library; shaped by `tools/mitoma/make_sfx.py` | Nathan Gibson (https://nathangibson.myportfolio.com) | CC-BY 4.0 — credit required |
 
 Notes:
 - The logo text uses the Jura font already shipped with Thrive
