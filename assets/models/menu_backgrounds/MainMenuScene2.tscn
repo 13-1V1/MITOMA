@@ -32,10 +32,10 @@ sky = SubResource("5")
 sky_custom_fov = 113.6
 sky_rotation = Vector3(0, 0.349066, 0)
 ambient_light_source = 2
-ambient_light_color = Color(0.207843, 0.376471, 0.509804, 1)
+ambient_light_color = Color(0.07, 0.14, 0.13, 1)
 ambient_light_sky_contribution = 0.0
 tonemap_mode = 2
-tonemap_exposure = 0.7
+tonemap_exposure = 0.5
 tonemap_white = 2.22
 ssr_enabled = true
 ssr_depth_tolerance = 5.4
@@ -56,14 +56,15 @@ glow_hdr_threshold = 0.5
 glow_hdr_scale = 1.47
 glow_hdr_luminance_cap = 28.96
 fog_enabled = true
-fog_light_color = Color(0.101078, 0.112227, 0.186586, 1)
+fog_light_color = Color(0.03, 0.06, 0.055, 1)
 fog_light_energy = 0.8
 fog_sun_scatter = 1.0
 fog_sky_affect = 0.57
 adjustment_enabled = true
 adjustment_brightness = 1.01
-adjustment_contrast = 1.07
-adjustment_saturation = 1.37
+adjustment_contrast = 1.15
+adjustment_saturation = 0.75
+fog_density = 0.035
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_73sbg"]
 dof_blur_far_enabled = true
@@ -356,8 +357,8 @@ amount = 45
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1258640426]
 transform = Transform3D(0.0377496, -0.958749, 0.281736, 0.0414382, 0.283196, 0.958167, -0.998428, -0.0244959, 0.0504194, 2.04458, 17.2006, -0.294027)
-light_color = Color(0.5115, 0.727725, 0.93, 1)
-light_energy = 1.4
+light_color = Color(0.45, 0.6, 0.5, 1)
+light_energy = 0.9
 light_volumetric_fog_energy = 0.7
 shadow_bias = 0.283
 directional_shadow_blend_splits = true
