@@ -36,6 +36,10 @@ OVERRIDES = {
     "DEVELOPMENT_SUPPORTED_BY": "MITOMA by Brennan Meyer  |  Thrive development supported by "
     "Revolutionary Games Studio ry",
     "LICENSES_COVERING_THRIVE": "Licenses covering MITOMA and Thrive, the game it is based on, are shown here",
+    # Buttons and an achievement that pun on the Thrive name.
+    "BEGIN_THRIVING": "Begin Evolving",
+    "CONTINUE_THRIVING": "Continue Evolving",
+    "THRIVIN_ACHIEVEMENT": "Festerin'",
 }
 
 # Sentences to cut out of otherwise fine text.

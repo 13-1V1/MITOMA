@@ -44,7 +44,27 @@ COLOR_MAP = {
     (0.215686, 0.368627, 0.882353): "#6B4579",     # link hover -> deep bruise
     (0.439216, 0.623529, 0.623529): "#7A8577",     # muted teal text -> lichen
     (0.396078, 0.623529, 0.584314): "#7A8577",     # muted teal text -> lichen
+    (0, 0.490196, 0.258824): "#3E4F1C",            # green "go" fill -> rot green
+    (0.0156863, 0.811765, 0.396078): "#9AA842",    # green "go" line -> bile green
+    (0.666667, 1, 0.941176): "#E3DDA8",            # pale cyan text -> pale bile
 }
+
+# SVG icons drawn for the UI (checkboxes, radio buttons, slider grabs, ...).
+# Patch*.svg (biome icons on the patch map) keep their colors: they tell
+# biomes apart.
+SVG_ROOT = pathlib.Path("assets/textures/gui")
+SVG_MAP = {
+    "#11ffd5": "#c2b85a",   # cyan accent -> bile
+    "#12ffd5": "#c2b85a",
+    "#112b36": "#0e1513",   # fill -> near black
+    "#001315": "#090d0c",
+    "#002024": "#090d0c",
+    "#1d3251": "#141a18",
+    "#009dbd": "#2f5a52",   # teal line -> murky teal
+    "#006f86": "#1e3a33",
+    "#659f95": "#7a8577",
+}
+SVG_RE = re.compile("|".join(SVG_MAP), re.I)
 BONE = "#DCD5C6"
 CORNER_RADIUS = 2
 
@@ -113,12 +133,16 @@ def write(path, text, bom):
 def main():
     dry = "--dry-run" in sys.argv
     total = 0
-    files = sorted(list(SCAN_ROOT.rglob("*.tscn")) + list(SCAN_ROOT.rglob("*.tres")))
+    files = sorted(list(SCAN_ROOT.rglob("*.tscn")) + list(SCAN_ROOT.rglob("*.tres"))
+                   + list(SVG_ROOT.rglob("*.svg")))
     for path in files:
-        if path.as_posix() in SKIP:
+        if path.as_posix() in SKIP or path.name.startswith("Patch"):
             continue
         text, bom = read(path)
-        new, n = swap_colors(text)
+        if path.suffix == ".svg":
+            new, n = SVG_RE.subn(lambda m: SVG_MAP[m.group(0).lower()], text)
+        else:
+            new, n = swap_colors(text)
         if path.as_posix() == THEME.as_posix():
             new, n2 = theme_only(new)
             n += n2

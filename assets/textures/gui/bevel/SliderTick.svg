@@ -21,6 +21,6 @@
          id="feGaussianBlur2" /></filter></defs><g
      id="layer1"><path
        id="rect1"
-       style="display:inline;mix-blend-mode:normal;fill:#11ffd5;fill-opacity:1;stroke-width:10.111;stroke-linecap:round;filter:url(#filter2)"
+       style="display:inline;mix-blend-mode:normal;fill:#c2b85a;fill-opacity:1;stroke-width:10.111;stroke-linecap:round;filter:url(#filter2)"
        d="m 5.048,1.0480007 c 3.9980071,-0.00104 3.9796321,3.2727272 3.9796321,3.2727272 V 21.775273 c 0,0 -0.022676,3.272806 -3.9796321,3.272727 -3.9569557,-7.9e-5 -3.9796321,-3.272727 -3.9796321,-3.272727 V 4.3207279 c 0,0 -0.018375,-3.2716858 3.9796321,-3.2727272 z"
        transform="matrix(0.31315627,0,0,0.91323119,6.418871,-0.21666754)" /></g></svg>

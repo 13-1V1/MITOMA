@@ -48,3 +48,5 @@ assets/textures/gui/logo_small.png -filter -diff -merge binary
 # MITOMA: everything new under assets/mitoma/ is plain git (no LFS).
 # "!" resets the LFS settings above; binaries stay -text, text files stay text.
 assets/mitoma/** !filter !diff !merge
+assets/textures/gui/bevel/hSeparatorCentered.png -filter -diff -merge binary
+assets/textures/gui/bevel/vSeparatorUp.png -filter -diff -merge binary

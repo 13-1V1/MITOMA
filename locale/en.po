@@ -528,7 +528,7 @@ msgid "BECOME_MULTICELLULAR"
 msgstr "Become Multicellular ({0}/{1})"
 
 msgid "BEGIN_THRIVING"
-msgstr "Begin Thriving"
+msgstr "Begin Evolving"
 
 msgid "BEHAVIOUR"
 msgstr "Behaviour"
@@ -1339,7 +1339,7 @@ msgid "CONTINUE_AS_SPECIES"
 msgstr "[center]The game is not over yet, though. You can [b]continue[/b] by switching to play as the species {0} with a population of {1}.[/center]"
 
 msgid "CONTINUE_THRIVING"
-msgstr "Continue Thriving"
+msgstr "Continue Evolving"
 
 msgid "CONTINUE_TO_PROTOTYPES"
 msgstr ""
@@ -7059,7 +7059,7 @@ msgid "THRIVE_LICENSES"
 msgstr "MITOMA Licenses"
 
 msgid "THRIVIN_ACHIEVEMENT"
-msgstr "Thrivin'"
+msgstr "Festerin'"
 
 msgid "THRUST_FORCE"
 msgstr "Thrust"
