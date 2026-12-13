@@ -3,7 +3,9 @@
 #
 # Opens one scene, waits, saves a screenshot to tests/tools/shots/ and quits.
 # Launch with:
-#   godot --path . res://tests/tools/ScreenshotRunner.tscn -- <scene> <seconds> <name> [node_to_hide]
+#   godot --path . res://tests/tools/ScreenshotRunner.tscn -- <scene> <seconds> <name> [node_to_hide] [button_to_press]
+# Pass "-" as node_to_hide to skip it. button_to_press is a node name (e.g. an
+# editor tab button); it is pressed after <seconds>, then the shot waits 4 s more.
 extends Node
 
 const SHOTS_DIR := "res://tests/tools/shots"
@@ -36,6 +38,15 @@ func _start() -> void:
 	tree.current_scene = target
 
 	await tree.create_timer(wait).timeout
+
+	if args.size() > 4:
+		var button := tree.root.find_child(args[4], true, false) as BaseButton
+		if button != null:
+			button.emit_signal("pressed")
+			await tree.create_timer(4.0).timeout
+		else:
+			print("SCREENSHOT: button not found to press: ", args[4])
+
 	await RenderingServer.frame_post_draw
 
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(SHOTS_DIR))
@@ -43,7 +54,7 @@ func _start() -> void:
 
 	# Optional 4th arg: a node name to hide for a second, "without" shot of
 	# the same moment (before/after comparisons).
-	if args.size() > 3:
+	if args.size() > 3 and args[3] != "-":
 		var node := tree.root.find_child(args[3], true, false)
 		if node is CanvasItem:
 			(node as CanvasItem).visible = false

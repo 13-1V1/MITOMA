@@ -63,6 +63,7 @@ SVG_MAP = {
     "#009dbd": "#2f5a52",   # teal line -> murky teal
     "#006f86": "#1e3a33",
     "#659f95": "#7a8577",
+    "#194a60": "#6b4579",   # editor-ready ring (DNA button) -> deep bruise
 }
 SVG_RE = re.compile("|".join(SVG_MAP), re.I)
 BONE = "#DCD5C6"

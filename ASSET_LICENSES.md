@@ -19,6 +19,9 @@ Allowed licenses for new assets: **CC0, CC-BY, CC-BY-SA**. No NC, no ND.
 | `assets/mitoma/source/membranes/*.jpg` (12) | Source art for the six membrane types, healthy and damaged, 2048x2048 grayscale discs. | Generated with Google Gemini (gemini.google.com), 12/13/2026 | Brennan Meyer (AI-generated) | CC-BY-SA 3.0 — pending Gemini terms check |
 | `assets/mitoma/textures/membranes/*.png` (18) | Membrane albedo, damaged and normal maps (1024x1024) used in game instead of Thrive's. | Built from the sources above by `tools/mitoma/make_membranes.py` (normals baked from the art; silica and cellulose damage borrow chitin/single crack lines) | Brennan Meyer | CC-BY-SA 3.0 — pending Gemini terms check |
 | `assets/mitoma/textures/gore/kenney_smoke_04.png`, `kenney_dirt_02.png`, `kenney_circle_05.png` | Death-burst particles (blood cloud, torn tissue, droplets), tinted in the material. | Kenney Particle Pack 1.1 (kenney.nl), from Brennan's asset library; license copy in the same folder | Kenney Vleugels | CC0 |
+| `assets/textures/single_hex.png`, `single_hex_invalid.png` (replaced in place) | Editor hex tiles (valid / blocked), recolored with tissue grain. | Thrive's originals, reworked by `tools/mitoma/make_editor_hexes.py` | Revolutionary Games Studio; changes by MITOMA | CC-BY-SA 3.0 |
+| `assets/mitoma/textures/multicellular/Sinew.png`, `Sinew_normal.png` | Cell-to-cell connection drawn as sinew. | Thrive's `IntercellularMatrix.png` outline, redrawn by `tools/mitoma/make_sinew.py` | Revolutionary Games Studio; changes by MITOMA | CC-BY-SA 3.0 |
+| `assets/mitoma/materials/EditorArrow_0.tres`, `_1.tres` | Bile-green editor direction arrow. | Copies of Thrive's arrow materials, recolored | Revolutionary Games Studio; changes by MITOMA | CC-BY-SA 3.0 |
 
 Notes:
 - The logo text uses the Jura font already shipped with Thrive

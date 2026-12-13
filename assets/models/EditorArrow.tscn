@@ -1,7 +1,11 @@
 [gd_scene format=3 uid="uid://cpxcni1cii4k8"]
 
 [ext_resource type="ArrayMesh" uid="uid://uqcoxfddple5" path="res://assets/models/EditorArrow.mesh" id="1"]
+[ext_resource type="Material" path="res://assets/mitoma/materials/EditorArrow_0.tres" id="mitoma_arrow0"]
+[ext_resource type="Material" path="res://assets/mitoma/materials/EditorArrow_1.tres" id="mitoma_arrow1"]
 
 [node name="EditorArrow" type="MeshInstance3D" unique_id=875281069]
 transform = Transform3D(-1, 0, -3.25841e-07, 0, 1, 0, 3.25841e-07, 0, -1, 0, -0.1, 0)
 mesh = ExtResource("1")
+surface_material_override/0 = ExtResource("mitoma_arrow0")
+surface_material_override/1 = ExtResource("mitoma_arrow1")

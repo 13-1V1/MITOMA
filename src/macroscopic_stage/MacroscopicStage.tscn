@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://bo86k7ooatxyu" path="res://src/awakening_stage/gui/InteractablePopup.tscn" id="8"]
 [ext_resource type="PackedScene" uid="uid://borrsf8mdual2" path="res://src/awakening_stage/gui/SelectBuildingPopup.tscn" id="10"]
 [ext_resource type="PackedScene" uid="uid://b174h1qc4muj8" path="res://src/macroscopic_stage/ProgressBarSystem.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://src/mitoma/MitomaPostFX.tscn" id="mitoma_post"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_b7e0u"]
 resource_local_to_scene = true
@@ -64,6 +65,8 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="ProgressBarSystem" parent="." unique_id=1126312659 instance=ExtResource("12")]
+
+[node name="MitomaPostFX" parent="." instance=ExtResource("mitoma_post")]
 
 [node name="MacroscopicHUD" parent="." unique_id=1510844495 node_paths=PackedStringArray("fossilisationButtonLayer", "fossilisationDialog") instance=ExtResource("3")]
 fossilisationButtonLayer = NodePath("FossilisationButtonLayer")

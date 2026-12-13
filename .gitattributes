@@ -53,3 +53,5 @@ assets/textures/gui/bevel/vSeparatorUp.png -filter -diff -merge binary
 assets/textures/gui/BG_Menu01.png -filter -diff -merge binary
 assets/textures/gui/BG_Menu02.png -filter -diff -merge binary
 assets/textures/gui/BG_Menu03.png -filter -diff -merge binary
+assets/textures/single_hex.png -filter -diff -merge binary
+assets/textures/single_hex_invalid.png -filter -diff -merge binary

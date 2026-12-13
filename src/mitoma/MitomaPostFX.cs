@@ -1,4 +1,4 @@
-// Created by: Brennan Meyer with use of Claude Code 12/13/2026 Santa Clarita, CA
+﻿// Created by: Brennan Meyer with use of Claude Code 12/13/2026 Santa Clarita, CA
 // brennanmmeyer@gmail.com
 
 using System.Collections.Generic;
@@ -84,8 +84,9 @@ public partial class MitomaPostFX : Control
 
     private string? CurrentBiome()
     {
-        // The filter lives inside the stage scene, so the stage is our parent.
-        if (GetParent() is MicrobeStage stage)
+        // The filter lives inside the stage scene, so the stage is our parent
+        // (microbe/multicellular or Macroscopic).
+        if (GetParent() is StageBase stage)
             return stage.CurrentGame?.GameWorld.Map.CurrentPatch?.Background;
 
         return string.IsNullOrEmpty(ForcedBiome) ? null : ForcedBiome;
