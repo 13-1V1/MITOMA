@@ -3,7 +3,7 @@
     "NormalQualityPath": "res://assets/models/ErrorModel.tscn"
   },
   "CellBurstEffect": {
-    "NormalQualityPath": "res://src/microbe_stage/particles/CellBurstEffect.tscn"
+    "NormalQualityPath": "res://src/mitoma/gore/CellBurstGore.tscn"
   },
   "AgentProjectile": {
     "NormalQualityPath": "res://src/microbe_stage/particles/AgentProjectile.tscn"

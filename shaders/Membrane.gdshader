@@ -102,7 +102,11 @@ void fragment(){
     // Mix base normals with detail normals in some proportion (0.0 - 1.0)
     adjustedNormals = normalize(mix(NORMAL, adjustedNormals, clamp(0.3f * wigglyNess, 0.0f, 0.2f)));
 
-    ALBEDO = final.rgb;
+    // MITOMA: a dissolving membrane (death, digestion) tears open along a
+    // raw red edge instead of a clean cut. The visible side is cutoff >= 0.5.
+    float rawEdge = step(0.001f, dissolveValue) * (1.0f - smoothstep(0.5f, 0.6f, cutoff));
+    ALBEDO = mix(final.rgb, vec3(0.42f, 0.03f, 0.04f), rawEdge * 0.9f);
+    EMISSION = vec3(0.35f, 0.02f, 0.03f) * rawEdge;
     ALPHA = fresnel((2.0f + clamp(1.5f * wigglyNess, 0.0f, 1.0f)), adjustedNormals, adjustedView) * round(cutoff);
     METALLIC = 0.0f;
     // MITOMA: wet, slick membranes (Thrive: 0.5). No clearcoat: it cost

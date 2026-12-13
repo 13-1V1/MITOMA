@@ -41,6 +41,7 @@ public static class MitomaOptions
         AddToggle(block, "Vignette (dark screen edges)", s.Vignette, v => s.Vignette = v);
         AddToggle(block, "Film grain", s.FilmGrain, v => s.FilmGrain = v);
         AddToggle(block, "Caustic light", s.Caustics, v => s.Caustics = v);
+        AddToggle(block, "Gore (bloody death bursts)", s.Gore, v => s.Gore = v);
 
         list.AddChild(block);
         list.MoveChild(block, row.GetIndex() + 1);

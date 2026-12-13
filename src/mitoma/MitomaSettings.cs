@@ -28,6 +28,11 @@ public class MitomaSettings
     public bool Caustics { get; set; } = true;
 
     /// <summary>
+    ///   Bloody death bursts. Off = Thrive's original sparkle burst.
+    /// </summary>
+    public bool Gore { get; set; } = true;
+
+    /// <summary>
     ///   Changes a value, saves the file and tells listeners.
     /// </summary>
     public static void Set(Action<MitomaSettings> change)

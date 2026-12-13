@@ -37,7 +37,7 @@ shader_parameter/movementWigglyNess = 1.0
 shader_parameter/waviness = 40.0
 shader_parameter/waveSpeed = 10.0
 shader_parameter/fade = 0.2
-shader_parameter/tint = Color(0, 0.55, 0.8, 1)
+shader_parameter/tint = Color(0.6, 0.62, 0.12, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lboqi"]
 resource_local_to_scene = true

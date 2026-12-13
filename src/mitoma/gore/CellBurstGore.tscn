@@ -1,0 +1,207 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/mitoma/gore/CellBurstGore.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/mitoma/textures/gore/kenney_smoke_04.png" id="2_smoke"]
+[ext_resource type="Texture2D" path="res://assets/mitoma/textures/gore/kenney_dirt_02.png" id="3_dirt"]
+[ext_resource type="Texture2D" path="res://assets/mitoma/textures/gore/kenney_circle_05.png" id="4_circle"]
+[ext_resource type="Texture2D" path="res://assets/textures/snowflake2.png" id="5_snow"]
+
+[sub_resource type="Gradient" id="cloud_gradient"]
+offsets = PackedFloat32Array(0, 0.06, 0.45, 1)
+colors = PackedColorArray(0.45, 0.03, 0.04, 0, 0.45, 0.03, 0.04, 0.95, 0.3, 0.02, 0.03, 0.7, 0.16, 0.01, 0.02, 0)
+
+[sub_resource type="GradientTexture1D" id="cloud_ramp"]
+gradient = SubResource("cloud_gradient")
+
+[sub_resource type="Curve" id="cloud_scale_curve"]
+_data = [Vector2(0, 0.6), 0.0, 2.0, 0, 0, Vector2(0.25, 0.95), 0.0, 0.0, 0, 0, Vector2(1, 1.15), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="cloud_scale"]
+curve = SubResource("cloud_scale_curve")
+
+[sub_resource type="ParticleProcessMaterial" id="cloud_process"]
+resource_local_to_scene = true
+emission_shape = 1
+emission_sphere_radius = 0.001
+direction = Vector3(1, 0, 0)
+spread = 180.0
+flatness = 1.0
+initial_velocity_min = 0.25
+initial_velocity_max = 0.6
+angle_min = -180.0
+angle_max = 180.0
+angular_velocity_min = -12.0
+angular_velocity_max = 12.0
+gravity = Vector3(0, 0, 0)
+damping_min = 0.4
+damping_max = 0.8
+scale_min = 1.0
+scale_max = 1.4
+scale_curve = SubResource("cloud_scale")
+color_ramp = SubResource("cloud_ramp")
+
+[sub_resource type="StandardMaterial3D" id="cloud_material"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_smoke")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="cloud_mesh"]
+material = SubResource("cloud_material")
+
+[sub_resource type="Gradient" id="flesh_gradient"]
+offsets = PackedFloat32Array(0, 0.7, 1)
+colors = PackedColorArray(0.5, 0.1, 0.11, 1, 0.36, 0.06, 0.07, 0.9, 0.22, 0.03, 0.04, 0)
+
+[sub_resource type="GradientTexture1D" id="flesh_ramp"]
+gradient = SubResource("flesh_gradient")
+
+[sub_resource type="ParticleProcessMaterial" id="flesh_process"]
+emission_shape = 1
+emission_sphere_radius = 0.5
+direction = Vector3(1, 0, 0)
+spread = 180.0
+flatness = 1.0
+initial_velocity_min = 0.9
+initial_velocity_max = 1.9
+angle_min = -180.0
+angle_max = 180.0
+angular_velocity_min = -160.0
+angular_velocity_max = 160.0
+gravity = Vector3(0, 0, 0)
+damping_min = 0.9
+damping_max = 1.6
+scale_min = 0.12
+scale_max = 0.28
+color_ramp = SubResource("flesh_ramp")
+
+[sub_resource type="StandardMaterial3D" id="flesh_material"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_dirt")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="flesh_mesh"]
+material = SubResource("flesh_material")
+
+[sub_resource type="Gradient" id="drop_gradient"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(0.55, 0.03, 0.05, 0.95, 0.4, 0.02, 0.04, 0.8, 0.25, 0.01, 0.02, 0)
+
+[sub_resource type="GradientTexture1D" id="drop_ramp"]
+gradient = SubResource("drop_gradient")
+
+[sub_resource type="ParticleProcessMaterial" id="drop_process"]
+emission_shape = 1
+emission_sphere_radius = 0.5
+direction = Vector3(1, 0, 0)
+spread = 180.0
+flatness = 1.0
+initial_velocity_min = 1.2
+initial_velocity_max = 2.8
+gravity = Vector3(0, 0, 0)
+damping_min = 1.4
+damping_max = 2.4
+scale_min = 0.12
+scale_max = 0.26
+color_ramp = SubResource("drop_ramp")
+
+[sub_resource type="StandardMaterial3D" id="drop_material"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_circle")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="drop_mesh"]
+material = SubResource("drop_material")
+
+[sub_resource type="Gradient" id="clean_gradient"]
+offsets = PackedFloat32Array(0, 0.576577, 1)
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 0.392157, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="clean_ramp"]
+gradient = SubResource("clean_gradient")
+
+[sub_resource type="Curve" id="clean_damping_curve"]
+_limits = [0.0, 100.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 3.97727), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="clean_damping"]
+curve = SubResource("clean_damping_curve")
+
+[sub_resource type="ParticleProcessMaterial" id="clean_process"]
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector3(0, 0, 0)
+spread = 180.0
+flatness = 0.5
+initial_velocity_min = 1.5
+initial_velocity_max = 2.0
+gravity = Vector3(0, 0, 0)
+linear_accel_min = -0.03
+linear_accel_max = -0.01
+damping_curve = SubResource("clean_damping")
+color_ramp = SubResource("clean_ramp")
+
+[sub_resource type="StandardMaterial3D" id="clean_material"]
+transparency = 1
+blend_mode = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.752941, 0.941176, 1, 1)
+albedo_texture = ExtResource("5_snow")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="clean_mesh"]
+material = SubResource("clean_material")
+size = Vector2(0.1, 0.1)
+
+[node name="CellBurstGore" type="GPUParticles3D"]
+amount = 26
+lifetime = 5.0
+explosiveness = 1.0
+randomness = 0.5
+process_material = SubResource("cloud_process")
+draw_pass_1 = SubResource("cloud_mesh")
+script = ExtResource("1_script")
+CleanDrawPass = SubResource("clean_mesh")
+CleanProcessMaterial = SubResource("clean_process")
+
+[node name="Flesh" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 14
+lifetime = 4.0
+one_shot = true
+explosiveness = 1.0
+randomness = 0.5
+process_material = SubResource("flesh_process")
+draw_pass_1 = SubResource("flesh_mesh")
+
+[node name="Droplets" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 28
+lifetime = 3.0
+one_shot = true
+explosiveness = 1.0
+randomness = 0.5
+process_material = SubResource("drop_process")
+draw_pass_1 = SubResource("drop_mesh")
