@@ -29,3 +29,7 @@ Notes:
   and whether it's plugged in will move these numbers.
 - This is an editor build, not an exported release build. Compare like with
   like.
+
+## M2 check (12/13/2026, UI reskin)
+
+Stationary 155.24, AI microbes 149.98, spawns 2465, stress avg 90.12, stress min 50, die-off min 67 (baseline 80; this number varies run to run). Above both floors. Result: `tests/perf/results/m2-ui-reskin_2026-12-13T07-42-49.txt`.

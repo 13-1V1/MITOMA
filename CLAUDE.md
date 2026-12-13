@@ -29,6 +29,11 @@ Show screenshots at the end of M2–M5 before moving on.
 - English text is rebranded by `tools/mitoma/rebrand_text.py` (edits
   `locale/en.po`, safe to re-run). Add wording changes there, not by hand.
   Only English is loaded (`project.godot` → `locale/translations`).
+- UI look is applied by re-runnable scripts in `tools/mitoma/`:
+  `reskin_ui.py` (palette swap in theme, UI scenes, UI SVGs),
+  `reskin_menu_bg.py` (menu backgrounds), `recolor_gui_images.py`
+  (separator PNGs). After an upstream merge, take Thrive's version of a
+  conflicting file and re-run them. Palette: `docs/M2_PLAN.md`.
 - Logos and icons were replaced **in place** (same file names as Thrive's).
   `tools/mitoma/make_placeholder_logo.py` redraws the placeholders.
 - Asset storage: **plain git, never LFS.** Thrive's LFS server is theirs —
