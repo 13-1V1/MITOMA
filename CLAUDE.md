@@ -31,6 +31,11 @@ Show screenshots at the end of M2–M5 before moving on.
   Only English is loaded (`project.godot` → `locale/translations`).
 - Logos and icons were replaced **in place** (same file names as Thrive's).
   `tools/mitoma/make_placeholder_logo.py` redraws the placeholders.
+- Asset storage: **plain git, never LFS.** Thrive's LFS server is theirs —
+  we can't and shouldn't upload to it. New assets go in `assets/mitoma/`
+  (covered by one `.gitattributes` rule). An asset replaced in place at a
+  Thrive path needs its own `-filter -diff -merge binary` line in
+  `.gitattributes`, or the push fails. Keep each file under 100 MB.
 - New code files get Brennan's two-line header. Never add it to, or remove
   notices from, Thrive's files.
 - Anything MITOMA adds that a player reads uses imperial units. Thrive's

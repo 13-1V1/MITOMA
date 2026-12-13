@@ -18,6 +18,8 @@ Notes:
   (`assets/fonts/Jura-Variable.ttf`, SIL Open Font License).
 - The four files above keep Thrive's file names so no scene has to be edited.
   The content is new and contains nothing from Thrive's logo.
+- New MITOMA assets live in `assets/mitoma/` and are stored in plain git
+  (not LFS). See `.gitattributes`.
 
 ## Before any public release
 

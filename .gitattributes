@@ -44,3 +44,7 @@ assets/misc/thrive_logo_big.png -filter -diff -merge binary
 assets/misc/icon.png -filter -diff -merge binary
 assets/misc/icon.ico -filter -diff -merge binary
 assets/textures/gui/logo_small.png -filter -diff -merge binary
+
+# MITOMA: everything new under assets/mitoma/ is plain git (no LFS).
+# "!" resets the LFS settings above; binaries stay -text, text files stay text.
+assets/mitoma/** !filter !diff !merge
