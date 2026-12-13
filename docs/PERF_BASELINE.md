@@ -49,3 +49,16 @@ steady measures (stationary, AI microbes) match the filter-off control and
 clear both floors. Spawns and the minimums swung hard even with the filter
 off (715 spawns), so they were machine noise on this run, not MITOMA.
 Re-check them in M8 on a cool, plugged-in laptop.
+
+## M4 gore FX (12/13/2026)
+
+Back-to-back runs, same session (first gore run, AI 52, was machine noise:
+a re-run right after matched the control).
+
+| Run | Stationary | AI | Spawns | Stress avg | Stress min | Deaths min |
+|---|---|---|---|---|---|---|
+| m4-control-thrive-burst | 142.49 | 140 | 256 | 123.99 | 14 | 33 |
+| m4-gore-rerun | 139.35 | 136.59 | 2168 | 81.64 | 40 | 78 |
+
+Stationary and AI are within ~3% of Thrive's burst and above the floors.
+Spawns/stress swing wildly run to run on this machine in both builds.

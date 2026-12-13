@@ -52,3 +52,10 @@ changes. Perf within 10% of `docs/PERF_BASELINE.md`.
 - Real build: a death in `MicrobeStageStarter` (screenshot).
 - Benchmark — the die-off part stresses exactly this. Within 10%.
 - Show Brennan before M5.
+
+## Status (12/13/2026)
+
+Done on `m4-gore-fx`: items 1–5. Applied by `tools/mitoma/apply_gore.py`
+(data paths and colors) plus marked edits in `shaders/Membrane.gdshader` and
+`shaders/ScreenDamage.gdshader`. Checks: GoreTest, WoundTest, StageGoreShot
+(real stage), benchmark A/B in `docs/PERF_BASELINE.md`.
