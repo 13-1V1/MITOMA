@@ -16,8 +16,10 @@ change needs gameplay code, stop and ask.
 
 ## Milestones
 
-M0 fork & build — done. M1 rebrand — done. Next: M2 UI reskin, M3 microbe
-visuals, M4 gore FX, M5 multicellular, M6 audio, M7 controller, M8 verify.
+M0 fork & build — done. M1 rebrand — done. M2 UI reskin — done (open
+follow-ups: Roboto Mono for number readouts, cyan "+" badges in the editor
+report). Next: M3 microbe visuals, M4 gore FX, M5 multicellular, M6 audio,
+M7 controller, M8 verify.
 Show screenshots at the end of M2–M5 before moving on.
 
 ## Rules for changes
