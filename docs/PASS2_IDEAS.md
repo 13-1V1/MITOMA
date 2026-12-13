@@ -1,0 +1,56 @@
+# Pass 2 ideas (parked)
+
+Gameplay ideas for after Pass 1 (look and feel only). Nothing here is
+planned or scheduled — each needs its own design and Brennan's OK.
+
+## 1. Your history shapes the creature (12/13/2026)
+
+**Brennan's wish:** the creature phase should be influenced by how you
+grew, what you are, and what you ate in the micro stage.
+
+### What Thrive already does
+
+- One continuous species. `GameWorld.ChangeSpeciesToMulticellular` turns
+  your microbe into the first multicellular cell type (same organelles,
+  membrane, feeding method).
+- `GameWorld.ChangeSpeciesToMacroscopic` copies every cell type into the
+  3D species and builds the starting body (metaballs) from the cell
+  layout.
+- So **what you are** (editor choices) already carries forward.
+
+### What's missing
+
+- **What you did** doesn't count. Eating, hunting, hiding, scavenging,
+  which biomes you lived in — none of it is remembered.
+- Macroscopic (the creature stage) is a Thrive *prototype*; little real
+  gameplay uses the carried-over cell types yet.
+
+### Idea sketch
+
+- **Track a play history** during microbe/multicellular: share of energy
+  from engulfing other cells vs. toxins vs. chemosynthesis vs. sunlight;
+  kills; time spent in each biome; deaths by cause.
+- **Turn it into "heritage" traits** at each stage change, e.g.:
+  - mostly engulfing → starts with a bigger mouth / predator senses
+  - mostly toxins → venom glands
+  - mostly vents → heat tolerance, dark-adapted eyes
+  - died often to predators → armour or speed bias
+- **Show it** in MITOMA's voice: a "specimen file" card on stage change —
+  "Lineage record: carrion feeder, vent-born, 41 kills."
+- Keep it a nudge (starting traits, small cost discounts), not a lock, so
+  the editor stays the main way to shape your creature.
+
+### Open questions
+
+- Does it apply only to the player, or to AI species too (auto-evo)?
+- Starting traits vs. cheaper mutations vs. both?
+- How much depends on Macroscopic, which upstream may rewrite? A safer
+  first step could be multicellular only (e.g. history biases your first
+  cell types).
+- Save-file changes: the history has to be stored with the species.
+
+### Where it would live
+
+New code in `src/mitoma/` (history tracker + trait mapping), with a
+one-line hook at each stage change in `GameWorld.cs`, per the
+merge-friendly rule in `CLAUDE.md`.

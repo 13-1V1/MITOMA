@@ -10,6 +10,7 @@ change needs gameplay code, stop and ask.
 - `docs/SETUP.md` — build and run commands (Godot path, native libs).
 - `docs/CODEMAP.md` — where visuals, UI, audio, input and branding live.
 - `docs/PERF_BASELINE.md` — M0 frame rate; reskin must stay within ~10%.
+- `docs/PASS2_IDEAS.md` — parked gameplay ideas for after Pass 1.
 - `ASSET_LICENSES.md` — log every new or replaced asset here (CC0 / CC-BY /
   CC-BY-SA only).
 - `AGENTS.md`, `doc/` — Thrive's own contributor docs and code style.
