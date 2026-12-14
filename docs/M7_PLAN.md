@@ -155,4 +155,11 @@ Found while building:
 - Thrive's editor tutorial still says "Click the undo button". It's left
   as is; D-pad left also works there.
 
+Perf (floor = M0 minus 10%: stationary 133, AI 131):
+- first run with cursor: 125.5 / 121, below the floor;
+- control run without cursor: 144 / 132.8;
+- rerun with cursor: 145.6 / 150.2.
+The first run was noise (run right after the windowed tests). Outside the
+editors the cursor only does a per-frame scene-type check.
+
 Thrive files touched: `project.godot` only (input map + one autoload line).
