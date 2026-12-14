@@ -1,6 +1,6 @@
 # M7 — Controller support: report and plan
 
-Status: **plan only, waiting for Brennan's OK.** Nothing built yet.
+Status: **built on `m7-controller`; waiting on Brennan's controller playtest.** See "Built" at the end.
 Branch: `m7-controller`.
 
 ## What Thrive already has
@@ -99,9 +99,8 @@ not building from zero.
 4. **Prompts.** Check that the Xbox/PS button icons read clearly against
    the MITOMA palette, and that tutorial text shows the controller wording.
    Tint them only if they clash.
-5. **Old-settings note.** Add a line to the README/known-issues text:
-   "after updating, use Options → Controls → Reset to defaults to get the
-   new controller buttons."
+5. **Old saved settings.** Handled automatically instead of a README note
+   (see "Built").
 
 ## Checks
 
@@ -127,3 +126,33 @@ not building from zero.
 
 `project.godot` only: the input map plus one autoload line. Possibly a few
 `.tscn` focus settings from the menu sweep, each logged in the commit.
+
+## Built
+
+| Piece | File |
+|---|---|
+| Input map (20 new pad events, re-runnable) | `tools/mitoma/apply_pad_bindings.py` → `project.godot` |
+| Editor pad cursor (autoload, last in the list so it sees input first) | `src/mitoma/input/PadCursor.cs`, MIT notice in `LICENSE-GamepadMouse.txt` |
+| Old saved controls get the new buttons, once | `src/mitoma/input/MitomaPadDefaults.cs` (flag `PadDefaultsVersion` in `mitoma_settings.json`) |
+| Controller + cursor test (30 checks; `-- multicellular` for that editor) | `tests/mitoma/PadInputTest.tscn` |
+| Menu focus sweep (20 checks) | `tests/mitoma/FocusSweepTest.tscn` |
+
+How the cursor behaves:
+- It wakes on left-stick movement in an editor. It sleeps on real mouse
+  movement, any key, any D-pad press, or the pause menu opening.
+- While awake, A becomes a mouse click; asleep, A does what Thrive defines.
+- It moves at half speed over the hex grid for precise placing.
+- It drops GUI focus after each click so the D-pad stays zoom/undo/redo.
+
+Found while building:
+- Saved controls replace the input map per action, so without
+  `MitomaPadDefaults` an existing install (including Brennan's) got none
+  of the new buttons.
+- Every main-menu screen, the pause menu and the stage tutorial popup
+  already take D-pad focus. No scene fixes were needed.
+- The HUD already shows the new prompts (LT on engulf, L3 on sprint).
+  The Xelu icons read fine on the MITOMA palette, so they're untinted.
+- Thrive's editor tutorial still says "Click the undo button". It's left
+  as is; D-pad left also works there.
+
+Thrive files touched: `project.godot` only (input map + one autoload line).
