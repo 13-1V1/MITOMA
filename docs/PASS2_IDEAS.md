@@ -54,3 +54,4 @@ grew, what you are, and what you ate in the micro stage.
 New code in `src/mitoma/` (history tracker + trait mapping), with a
 one-line hook at each stage change in `GameWorld.cs`, per the
 merge-friendly rule in `CLAUDE.md`.
+- Controller rumble on damage, engulf and death (new feedback, so not Pass 1).
