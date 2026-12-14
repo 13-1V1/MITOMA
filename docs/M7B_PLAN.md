@@ -80,15 +80,27 @@ All in `src/mitoma/hud/`, loaded by the `HudTidy` autoload (one line in
 `project.godot`). No Thrive scene or script edited: `HudTidy` watches
 `SceneTree.NodeAdded` and adjusts Thrive's nodes as they appear.
 
-- **A** `TutorialSlot.cs` — tutorial boxes Thrive parks mid-right move to the
-  top left (16, 44). Boxes that point at a specific HUD part are left alone.
-- **B** `TutorialSlot.cs` — only the newest open box is drawn; older ones are
-  tucked away with zero scale and alpha (still `Visible`, so Thrive's tutorial
-  state is untouched) and come back when the newer one closes.
+- **A/B** `TutorialSlot.cs` — two lanes, each drawing one box at a time:
+  - *Goal lane*, top left (16, 44): next-step boxes (movement, glucose,
+    ammonia/phosphate, leave colony, open process panel, engulfed, unbind).
+  - *Info lane*, Thrive's right-edge spot: background facts (staying alive,
+    member died, environment, pausing...). "Press this button" boxes
+    (editor button, become multicellular) stay here next to their button and
+    outrank info boxes.
+  Each frame the drawn box takes the first spot clear of open HUD panels
+  (At Cursor, environment, compounds, process panel, the other lane's box):
+  goal lane top left → top center; info lane Thrive's spot → left of At
+  Cursor → top center.
+  Hidden boxes are tucked away with zero scale and alpha (still `Visible`, so
+  Thrive's tutorial state is untouched) and return when the covering box
+  closes. First version was newest-wins in one slot; Brennan's playtest showed
+  "member died" hiding "press the editor button", hence the lanes.
 - **C** No change needed: messages are centered text in a full-width strip;
   the capture's overlap was the strip's rectangle, not the text.
 - **D** `HudLooks.cs` + `shaders/mitoma/GuideLine.gdshader` — guide lines get
-  a material that undoes Thrive's 94% darkening, tinted bone, width 0.3 → 0.6.
+  a material that undoes Thrive's 94% darkening, tinted bone, wedge base
+  half-width 0.3 → 0.45. It fades in from 1.6× the player's cell radius over
+  4 units, so it no longer runs into the cell (Brennan: "looks messy").
 - **E** `HudLooks.cs` — the "Nothing here" label is hidden, so At Cursor
   shrinks to its title bar when empty.
 - **F** `HudLooks.cs` — patch banner moved from mid-screen to 13% down,
@@ -98,8 +110,13 @@ All in `src/mitoma/hud/`, loaded by the `HudTidy` autoload (one line in
   ASSET_LICENSES.md, plain-git lines in .gitattributes).
 
 Checks:
-- `tests/mitoma/TutorialSlotTest.tscn` — 9/9 pass (slot position, one at a
-  time, restore, At Cursor, banner).
+- `tests/mitoma/TutorialSlotTest.tscn` — 17/17 pass, twice (incl. goal box
+  moves clear of an open environment panel) (lanes, goal box
+  never hidden by info, editor-button box wins the info lane, restore,
+  At Cursor, banner).
+- `tests/mitoma/EditorTutorialProbe.tscn` (microbe and multicellular
+  editors, new player) — one tutorial at a time, no overlaps; Thrive runs
+  editor tutorials in sequence, so no lane change there.
 - OnboardingCapture, 4 minutes as a new player: no tutorial-on-tutorial or
   tutorial-on-bars overlaps. The bot cleared the glucose tutorial in ~50 s
   (before: never in 4 minutes) and reached the reproduction and editor

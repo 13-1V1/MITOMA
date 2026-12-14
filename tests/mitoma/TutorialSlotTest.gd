@@ -27,6 +27,9 @@ func _run() -> void:
 	tree.root.add_child(starter)
 	tree.current_scene = starter
 	await _wait(12.0)
+	# The welcome box pauses the game; A on "Begin Evolving" closes it
+	await _press(JOY_BUTTON_A)
+	await _wait(1.0)
 
 	var gui := tree.root.find_child("TutorialGUI", true, false)
 	_check(gui != null, "tutorial GUI found")
@@ -34,31 +37,53 @@ func _run() -> void:
 		_finish()
 		return
 
-	# Thrive drives its own boxes from tutorial state every frame, so add two
-	# test boxes where Thrive parks its tutorials (middle of the right edge)
-	var older := _make_box(gui, "older box")
-	var newer := _make_box(gui, "newer box")
+	# Thrive drives its own boxes from tutorial state every frame, so park the
+	# real ones under another name and add test boxes with the real names, in
+	# the spot Thrive uses (middle of the right edge)
+	var goal := _make_box(gui, "GlucoseTutorial")
+	var info := _make_box(gui, "MemberDiedTutorial")
+	var button := _make_box(gui, "EditorButtonTutorial")
 	await _wait(0.5)
 
-	_check(older.get_global_rect().position.x < 100 and older.get_global_rect().position.y < 100,
-		"box moved to top left (%s)" % older.get_global_rect().position)
+	_check(goal.get_global_rect().position.x < 100 and goal.get_global_rect().position.y < 100,
+		"goal box moved to top left (%s)" % goal.get_global_rect().position)
 
-	older.show()
-	await _wait(1.5)
-	_check(_drawn(older), "first box drawn when alone")
+	goal.show()
+	await _wait_drawn(goal)
+	info.show()
+	await _wait_drawn(info)
+	_check(_drawn(goal), "goal box still drawn when an info box opens")
+	_check(_drawn(info), "info box drawn in its own lane")
+	_check(info.get_global_rect().position.x > 900, "info box on the right (%s)" % info.get_global_rect().position)
+	_check(not goal.get_global_rect().intersects(info.get_global_rect()), "goal and info boxes don't overlap")
+	await _shot("m7b_slot_goal_and_info")
 
-	newer.show()
-	await _wait(1.5)
-	_check(_drawn(newer), "newer box drawn")
-	_check(not _drawn(older), "older box tucked away while newer is open")
-	_check(older.visible, "older box still Visible to Thrive")
-	await _shot("m7b_slot_two_open")
+	button.show()
+	await _wait_drawn(button)
+	_check(not get_tree().paused, "game running (not paused) during the check")
+	_check(_drawn(button), "editor-button box drawn over the info lane")
+	_check(button.get_global_rect().position.x > 900, "editor-button box next to its button (%s)" % button.get_global_rect().position)
+	_check(not _drawn(info), "info box tucked away behind the editor-button box")
+	_check(info.visible, "tucked box still Visible to Thrive")
+	_check(_drawn(goal), "goal box unaffected")
+	await _shot("m7b_slot_editor_button")
 
-	newer.hide()
+	# Opening the environment panel (left side) must push the goal box clear
+	var env := tree.root.find_child("EnvironmentPanel", true, false) as Control
+	var env_was := env.visible
+	env.show()
 	await _wait(0.5)
-	_check(_drawn(older), "older box back after newer closes")
-	await _shot("m7b_slot_back")
-	older.hide()
+	_check(not goal.get_global_rect().intersects(env.get_global_rect()),
+		"goal box clear of the open environment panel (goal %s, env %s)" % [goal.get_global_rect(), env.get_global_rect()])
+	_check(not goal.get_global_rect().intersects(button.get_global_rect()), "goal box clear of the info lane box")
+	await _shot("m7b_slot_env_open")
+	env.visible = env_was
+
+	button.hide()
+	await _wait(0.5)
+	_check(_drawn(info), "info box back after editor-button box closes")
+	goal.hide()
+	info.hide()
 
 	# Look tweaks
 	var hover := tree.root.find_child("MouseHoverPanel", true, false)
@@ -69,7 +94,10 @@ func _run() -> void:
 	_finish()
 
 
-func _make_box(gui: Node, text: String) -> Control:
+func _make_box(gui: Node, box_name: String) -> Control:
+	var real := gui.get_node_or_null(box_name)
+	if real != null:
+		real.name = box_name + "Real"
 	var box := (load("res://src/gui_common/dialogs/TutorialDialog.tscn") as PackedScene).instantiate() as Control
 	box.visible = false
 	box.anchor_left = 1.0
@@ -80,9 +108,29 @@ func _make_box(gui: Node, text: String) -> Control:
 	box.offset_right = 0.0
 	box.offset_top = -150.0
 	box.offset_bottom = 90.0
-	box.set("Description", text)
+	box.set("Description", "test " + box_name)
+	box.name = box_name
 	gui.add_child(box)
 	return box
+
+
+func _press(button: JoyButton) -> void:
+	for pressed in [true, false]:
+		var b := InputEventJoypadButton.new()
+		b.device = 0
+		b.button_index = button
+		b.pressed = pressed
+		Input.parse_input_event(b)
+		await _wait(0.12)
+
+
+# Boxes scale in over ~0.3 s after a short delay; frame hitches stretch that
+func _wait_drawn(c: Control) -> void:
+	var waited := 0.0
+	while waited < 5.0 and not (c.scale.x > 0.99):
+		await _wait(0.1)
+		waited += 0.1
+	await _wait(0.2)
 
 
 func _drawn(c: Control) -> bool:

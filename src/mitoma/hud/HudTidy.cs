@@ -23,6 +23,7 @@ public partial class HudTidy : Node
     public override void _Process(double delta)
     {
         TutorialSlot.Update();
+        HudLooks.Update();
     }
 
     private static void OnNodeAdded(Node node)
@@ -37,6 +38,10 @@ public partial class HudTidy : Node
                 break;
             case MouseHoverPanel panel:
                 HudLooks.OnHoverPanelAdded(panel);
+                TutorialSlot.AddObstacle(panel);
+                break;
+            case EnvironmentPanel or CompoundPanels or ProcessPanel:
+                TutorialSlot.AddObstacle((Control)node);
                 break;
             case PatchNameOverlay banner:
                 HudLooks.OnPatchBannerAdded(banner);

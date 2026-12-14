@@ -1,6 +1,9 @@
 // Created by: Brennan Meyer with use of Claude Code 12/14/2026 Santa Clarita, CA
 // brennanmmeyer@gmail.com
 
+using System.Collections.Generic;
+using Arch.Core.Extensions;
+using Components;
 using Godot;
 
 /// <summary>
@@ -11,8 +14,8 @@ public static class HudLooks
 {
     private const string GUIDE_LINE_SHADER = "res://shaders/mitoma/GuideLine.gdshader";
 
-    // Thrive's line is 0.3 wide
-    private const float GUIDE_LINE_WIDTH = 0.6f;
+    // Half-width of the wedge's base; Thrive's is 0.3
+    private const float GUIDE_LINE_WIDTH = 0.45f;
 
     // Banner: Thrive centers it at mid-screen with a 55 px font
     private const float BANNER_ANCHOR_Y = 0.13f;
@@ -22,6 +25,8 @@ public static class HudLooks
     // Tutorial slot is 16 + ~270 wide; At Cursor is 260 wide plus margin
     private const float BANNER_SIDE_CLEARANCE = 300.0f;
 
+    private static readonly List<GuidanceLine> GuideLines = new();
+
     private static ShaderMaterial? guideLineMaterial;
 
     public static void OnGuideLineAdded(GuidanceLine line)
@@ -29,6 +34,22 @@ public static class HudLooks
         guideLineMaterial ??= new ShaderMaterial { Shader = GD.Load<Shader>(GUIDE_LINE_SHADER) };
         line.MaterialOverride = guideLineMaterial;
         line.LineWidth = GUIDE_LINE_WIDTH;
+        GuideLines.Add(line);
+    }
+
+    /// <summary>Called every frame: keeps each guide line's fade-in ring just outside the player's membrane.</summary>
+    public static void Update()
+    {
+        GuideLines.RemoveAll(l => !GodotObject.IsInstanceValid(l));
+
+        foreach (var line in GuideLines)
+        {
+            if (!line.Visible)
+                continue;
+
+            line.SetInstanceShaderParameter("line_start", line.LineStart);
+            line.SetInstanceShaderParameter("cell_radius", PlayerRadius(line));
+        }
     }
 
     /// <summary>
@@ -61,5 +82,16 @@ public static class HudLooks
             settings.FontSize = BANNER_FONT_SIZE;
             label.LabelSettings = settings;
         }
+    }
+
+    private static float PlayerRadius(Node line)
+    {
+        for (var node = line.GetParent(); node != null; node = node.GetParent())
+        {
+            if (node is MicrobeStage { HasAlivePlayer: true } stage && stage.Player.Has<CellProperties>())
+                return stage.Player.Get<CellProperties>().Radius;
+        }
+
+        return 0;
     }
 }
