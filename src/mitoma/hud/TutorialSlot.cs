@@ -45,6 +45,8 @@ public static class TutorialSlot
 
     // HUD panels the boxes keep clear of
     private static readonly List<Control> Obstacles = new();
+    private static readonly List<Control> BottomRightPieces = new();
+    private static Control? messages;
 
     /// <summary>True while a next-step tutorial box is fully on screen.</summary>
     public static bool GoalBoxDrawn => GoalLane.Top is { } top && GodotObject.IsInstanceValid(top) &&
@@ -84,6 +86,31 @@ public static class TutorialSlot
         }
     }
 
+    /// <summary>Health, ATP, population and editor button: the bottom-right pieces boxes must not cover.</summary>
+    public static void OnHudAdded(Control hud)
+    {
+        hud.Ready += () =>
+        {
+            if (hud.GetNodeOrNull("BottomRight") is not { } bottomRight)
+                return;
+
+            foreach (var child in bottomRight.GetChildren())
+            {
+                if (child is Control piece)
+                {
+                    AddObstacle(piece);
+                    BottomRightPieces.Add(piece);
+                }
+            }
+        };
+    }
+
+    /// <summary>The centred message strip ("Editor is now ready..."); boxes keep clear of the text itself.</summary>
+    public static void SetMessages(Control strip)
+    {
+        messages = strip;
+    }
+
     /// <summary>Registers a HUD panel the tutorial boxes should not cover.</summary>
     public static void AddObstacle(Control panel)
     {
@@ -94,6 +121,7 @@ public static class TutorialSlot
     public static void Update()
     {
         Obstacles.RemoveAll(o => !GodotObject.IsInstanceValid(o));
+        BottomRightPieces.RemoveAll(o => !GodotObject.IsInstanceValid(o));
         foreach (var gone in RightMiddleHome.Keys.Where(d => !GodotObject.IsInstanceValid(d)).ToList())
             RightMiddleHome.Remove(gone);
 
@@ -101,6 +129,10 @@ public static class TutorialSlot
         InfoLane.Update();
 
         var blocked = Obstacles.Where(o => o.IsVisibleInTree()).Select(o => o.GetGlobalRect()).ToList();
+        if (GoalLine.Rect is { } goalLine)
+            blocked.Add(goalLine);
+
+        blocked.AddRange(MessageTextRects());
 
         if (GoalLane.Top is { } goal)
         {
@@ -133,26 +165,78 @@ public static class TutorialSlot
         var screen = box.GetViewportRect().Size;
         var home = RightMiddleHome.GetValueOrDefault(box);
         float anchorTop = (float)box.GetMeta("mitoma_anchor_top", 0.5f);
-        yield return new Vector2(screen.X + home.X, screen.Y * anchorTop + home.Y);
+        float rightX = screen.X + home.X;
+        float homeY = screen.Y * anchorTop + home.Y;
 
-        // Beside the top-right panel instead of under it
-        yield return new Vector2(screen.X - 260 - MARGIN - box.Size.X - MARGIN, TOP);
-        yield return new Vector2((screen.X - box.Size.X) / 2, TOP);
+        // Right edge, slid up or down to fit between At Cursor and the health/ATP/population pieces
+        var hover = Obstacles.FirstOrDefault(o => o is MouseHoverPanel && o.IsVisibleInTree());
+        float highest = hover != null ? hover.GetGlobalRect().End.Y + MARGIN * 2 : TOP;
+        float lowest = BottomRightPieces.Where(p => GodotObject.IsInstanceValid(p) && p.IsVisibleInTree())
+            .Select(p => p.GetGlobalRect().Position.Y).DefaultIfEmpty(screen.Y).Min() - MARGIN * 2 - box.Size.Y;
+        yield return new Vector2(rightX, lowest >= highest ? Mathf.Clamp(homeY, highest, lowest) : homeY);
+
+        // No room on the right: beside At Cursor, well below the goal line; never across the top centre
+        if (hover != null)
+        {
+            float belowLine = GoalLine.Rect is { } line ? line.End.Y + MARGIN * 2 : TOP;
+            float besideX = hover.GetGlobalRect().Position.X - MARGIN * 2 - box.Size.X;
+            yield return new Vector2(besideX, belowLine);
+
+            // ...or below the message strip if a message is showing there
+            float belowMessages = MessageTextRects().Select(r => r.End.Y).DefaultIfEmpty(belowLine).Max();
+            yield return new Vector2(besideX, Mathf.Max(belowLine, belowMessages + MARGIN * 2));
+        }
     }
 
-    /// <summary>Moves the box to the first spot that covers no blocked rect; the first spot if none is clear.</summary>
+    // Each message label spans the full width with centred text; only the text part counts
+    private static IEnumerable<Rect2> MessageTextRects()
+    {
+        if (messages == null || !GodotObject.IsInstanceValid(messages) || !messages.IsVisibleInTree())
+            yield break;
+
+        foreach (var child in messages.GetChildren())
+        {
+            if (child is not Label { Visible: true } line || string.IsNullOrEmpty(line.Text))
+                continue;
+
+            // Labels wrap, so their minimum width says nothing; measure the text with its font
+            var font = line.LabelSettings?.Font ?? line.GetThemeFont("font");
+            int fontSize = line.LabelSettings?.FontSize ?? line.GetThemeFontSize("font_size");
+            var rect = line.GetGlobalRect();
+            float width = Mathf.Min(font.GetStringSize(line.Text, HorizontalAlignment.Left, -1, fontSize).X + MARGIN,
+                rect.Size.X);
+            yield return new Rect2(rect.GetCenter().X - width / 2, rect.Position.Y, width, rect.Size.Y);
+        }
+    }
+
+    /// <summary>
+    ///   Moves the box to the first spot that covers no blocked rect; if none is clear, the spot that covers least.
+    /// </summary>
     private static void Place(Control box, IEnumerable<Vector2> spots, List<Rect2> blocked)
     {
         var spotList = spots.ToList();
         var chosen = spotList[0];
+        float leastCovered = float.MaxValue;
 
         foreach (var spot in spotList)
         {
-            var rect = new Rect2(spot, box.Size).Grow(MARGIN / 2);
-            if (!blocked.Any(b => b.Intersects(rect)))
+            var rect = new Rect2(spot, box.Size).Grow(MARGIN);
+            float covered = blocked.Sum(b => b.Intersection(rect).Area);
+
+            // Off-screen parts count as covered
+            var onScreen = new Rect2(Vector2.Zero, box.GetViewportRect().Size);
+            var bare = new Rect2(spot, box.Size);
+            covered += bare.Area - onScreen.Intersection(bare).Area;
+            if (covered <= 0)
             {
                 chosen = spot;
                 break;
+            }
+
+            if (covered < leastCovered)
+            {
+                leastCovered = covered;
+                chosen = spot;
             }
         }
 

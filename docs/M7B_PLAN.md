@@ -147,3 +147,14 @@ already shows; changes nothing:
 Hidden while a next-step tutorial box is drawn. Text keys `MITOMA_GOAL_*` are
 added by `rebrand_text.py` (NEW_ENTRIES, idempotent). Patch banner moved to
 anchor 0.145 to clear it. Test: `tests/mitoma/GoalLineTest.tscn` — 11/11.
+
+### Playtest fix 12/14/2026 — info box landed on the goal line
+
+Brennan's playtest: "member died" box covered the goal line and its Y icon.
+Cause: At Cursor grew tall, the info box fell back to a top spot that didn't
+know about the goal line. Now the info box slides along the right edge
+between At Cursor and the health/ATP/population pieces; only if there's no
+room does it go beside At Cursor, below the goal line and the message strip.
+Goal line, message text, bottom-right pieces and the screen edge all count as
+blocked. GoalLineTest recreates that screen with At Cursor 0/300/520 px tall
+and checks every pair — 59/59. TutorialSlotTest 17/17.

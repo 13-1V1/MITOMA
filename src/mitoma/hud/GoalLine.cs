@@ -39,6 +39,11 @@ public static class GoalLine
     /// <summary>The line's text, for tests.</summary>
     public static string Text => panel is { Visible: true } && label != null ? label.Text : string.Empty;
 
+    /// <summary>Screen rect of the line while it is shown, so tutorial boxes keep clear of it.</summary>
+    public static Rect2? Rect => panel != null && GodotObject.IsInstanceValid(panel) && panel.IsVisibleInTree() ?
+        panel.GetGlobalRect() :
+        null;
+
     public static void OnHudAdded(MicrobeHUD microbeHud)
     {
         hud = microbeHud;

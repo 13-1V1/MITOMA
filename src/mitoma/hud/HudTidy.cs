@@ -39,6 +39,10 @@ public partial class HudTidy : Node
                 break;
             case MicrobeHUD microbeHud:
                 GoalLine.OnHudAdded(microbeHud);
+                TutorialSlot.OnHudAdded(microbeHud);
+                break;
+            case HUDMessages messages:
+                TutorialSlot.SetMessages(messages);
                 break;
             case MouseHoverPanel panel:
                 HudLooks.OnHoverPanelAdded(panel);

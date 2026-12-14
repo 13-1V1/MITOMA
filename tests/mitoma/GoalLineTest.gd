@@ -67,6 +67,47 @@ func _run() -> void:
 	_check(key.size() == 1 and (key[0] as Control).visible, "reproduce key shown")
 	_check(line.get_global_rect().position.y < 60, "line still at the top")
 	await _shot("m7b_goal_evolve")
+
+	# Brennan's playtest screen: editor ready, a member died, At Cursor tall.
+	# Nothing may overlap anything else.
+	var died := _make_box(gui, "MemberDiedTutorial")
+	var hover := tree.root.find_child("MouseHoverPanel", true, false) as Control
+	for tall in [0.0, 300.0, 520.0]:
+		hover.custom_minimum_size.y = tall
+		died.show()
+		await _wait_drawn(died)
+		await _wait(0.3)
+		var rects := {"goal line": line.get_global_rect(), "member-died box": died.get_global_rect(),
+			"At Cursor": hover.get_global_rect()}
+		# Every other HUD piece the player reads
+		for n in ["CompoundPanels", "EnvironmentPanel", "HUDBottomBar", "HotBar"]:
+			var c := tree.root.find_child(n, true, false) as Control
+			if c != null and c.is_visible_in_tree():
+				rects[n] = c.get_global_rect()
+		var br := tree.root.find_child("BottomRight", true, false)
+		for c in br.get_children():
+			if c is Control and (c as Control).is_visible_in_tree():
+				rects["bottom-right " + c.name] = (c as Control).get_global_rect()
+		var strip := tree.root.find_child("HUDMessages", true, false)
+		for m in strip.get_children():
+			if m is Label and (m as Label).visible and (m as Label).text != "":
+				var l := m as Label
+				var mr := l.get_global_rect()
+				var f: Font = l.label_settings.font if l.label_settings and l.label_settings.font else l.get_theme_font("font")
+				var fs: int = l.label_settings.font_size if l.label_settings else l.get_theme_font_size("font_size")
+				var w := minf(f.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x, mr.size.x)
+				rects["message " + m.name] = Rect2(mr.get_center().x - w / 2, mr.position.y, w, mr.size.y)
+		var box_rect: Rect2 = rects["member-died box"]
+		_check(Rect2(Vector2.ZERO, screen).encloses(box_rect), "At Cursor %d px tall: box fully on screen (%s)" % [tall, box_rect])
+		for other in rects.keys():
+			if other != "member-died box":
+				_check(not box_rect.intersects(rects[other]), "At Cursor %d px tall: box clear of %s" % [tall, other])
+		_check(not rects["goal line"].intersects(rects["At Cursor"]), "goal line clear of At Cursor")
+		_check(_drawn(died), "member-died box drawn (At Cursor %d px)" % tall)
+		_check(line.visible, "goal line still shown (At Cursor %d px)" % tall)
+		var key_shown := line.find_children("GoalKey", "", true, false)[0] as Control
+		_check(key_shown.is_visible_in_tree(), "button icon visible (At Cursor %d px)" % tall)
+		await _shot("m7b_goal_died_%d" % tall)
 	_finish()
 
 
