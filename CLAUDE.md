@@ -24,7 +24,9 @@ report). M3 microbe visuals — done (follow-ups in `docs/M3_PLAN.md`). M4 gore 
 (`apply_multicellular.py`, `shaders/mitoma/Sinew.gdshader`; Macroscopic got
 filter only — it's a Thrive prototype). M6 audio — done (files replaced in place
 by `make_ambience.py`, `make_sfx.py` + `dubfx.py`, `make_music.py`; Suno music swap
-pending after 12/25/2026, see `docs/M6_PLAN.md`). Next: M7 controller, M8 verify.
+pending after 12/25/2026, see `docs/M6_PLAN.md`). M7 controller — done (`apply_pad_bindings.py`,
+`src/mitoma/input/`; tests `PadInputTest`, `FocusSweepTest`; real-pad playtest
+still to do). Next: M8 verify.
 Show screenshots at the end of M2–M5 before moving on.
 
 ## Rules for changes
