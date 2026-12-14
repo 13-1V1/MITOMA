@@ -108,7 +108,7 @@ func _visible_rects() -> Dictionary:
 	var tutorial := root.find_child("TutorialGUI", true, false)
 	if tutorial != null:
 		for child in tutorial.get_children():
-			if child is Control and (child as Control).is_visible_in_tree():
+			if child is Control and _drawn(child as Control):
 				var rect := _content_rect(child as Control)
 				if rect.get_area() > 1.0:
 					result["tut:" + String(child.name)] = rect
@@ -117,7 +117,7 @@ func _visible_rects() -> Dictionary:
 	if hud != null:
 		for panel_name in HUD_PANELS:
 			var panel := hud.find_child(panel_name, true, false) as Control
-			if panel != null and panel.is_visible_in_tree():
+			if panel != null and _drawn(panel):
 				# Empty labels draw nothing
 				if panel is Label and (panel as Label).text.strip_edges().is_empty():
 					continue
@@ -134,6 +134,16 @@ func _visible_rects() -> Dictionary:
 	return result
 
 
+# Visible and actually drawn: MITOMA's TutorialSlot tucks older boxes away
+# with zero scale and alpha while leaving them Visible
+func _drawn(control: Control) -> bool:
+	if not control.is_visible_in_tree():
+		return false
+	if control.modulate.a < 0.05 or control.scale.x < 0.05:
+		return false
+	return true
+
+
 # Full-screen holder controls report the whole screen; use the union of their
 # visible children instead so only drawn boxes count
 func _content_rect(control: Control) -> Rect2:
@@ -144,7 +154,7 @@ func _content_rect(control: Control) -> Rect2:
 	var union := Rect2()
 	var first := true
 	for child in control.get_children():
-		if child is Control and (child as Control).is_visible_in_tree():
+		if child is Control and _drawn(child as Control):
 			var r := _content_rect(child as Control)
 			if r.get_area() <= 1.0:
 				continue

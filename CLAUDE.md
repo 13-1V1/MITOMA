@@ -26,7 +26,8 @@ filter only — it's a Thrive prototype). M6 audio — done (files replaced in p
 by `make_ambience.py`, `make_sfx.py` + `dubfx.py`, `make_music.py`; Suno music swap
 pending after 12/25/2026, see `docs/M6_PLAN.md`). M7 controller — done (`apply_pad_bindings.py`,
 `src/mitoma/input/`; tests `PadInputTest`, `FocusSweepTest`; real-pad playtest
-still to do). Next: M8 verify.
+still to do). M7b HUD/onboarding — built (`src/mitoma/hud/`, `HudTidy` autoload;
+tests `OnboardingCapture`, `TutorialSlotTest`; see `docs/M7B_PLAN.md`). Next: M8 verify.
 Show screenshots at the end of M2–M5 before moving on.
 
 ## Rules for changes

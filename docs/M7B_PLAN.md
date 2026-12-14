@@ -1,6 +1,6 @@
 # M7b — HUD and onboarding cleanup
 
-Status: catalog done, plan waiting on Brennan's OK. Branch `m7b-hud-onboarding`.
+Status: built on `m7b-hud-onboarding` (Brennan OK'd A–G 12/14/2026); see "Built" at the end.
 
 ## Why
 
@@ -73,3 +73,44 @@ benchmark within 10%.
   difficulty is your decision.
 - New tutorial steps or hand-holding logic (e.g., pointing at specific food,
   holding off predators early).
+
+## Built
+
+All in `src/mitoma/hud/`, loaded by the `HudTidy` autoload (one line in
+`project.godot`). No Thrive scene or script edited: `HudTidy` watches
+`SceneTree.NodeAdded` and adjusts Thrive's nodes as they appear.
+
+- **A** `TutorialSlot.cs` — tutorial boxes Thrive parks mid-right move to the
+  top left (16, 44). Boxes that point at a specific HUD part are left alone.
+- **B** `TutorialSlot.cs` — only the newest open box is drawn; older ones are
+  tucked away with zero scale and alpha (still `Visible`, so Thrive's tutorial
+  state is untouched) and come back when the newer one closes.
+- **C** No change needed: messages are centered text in a full-width strip;
+  the capture's overlap was the strip's rectangle, not the text.
+- **D** `HudLooks.cs` + `shaders/mitoma/GuideLine.gdshader` — guide lines get
+  a material that undoes Thrive's 94% darkening, tinted bone, width 0.3 → 0.6.
+- **E** `HudLooks.cs` — the "Nothing here" label is hidden, so At Cursor
+  shrinks to its title bar when empty.
+- **F** `HudLooks.cs` — patch banner moved from mid-screen to 13% down,
+  font 55 → 34 px, narrowed to clear the tutorial slot and At Cursor.
+- **G** `tools/mitoma/recolor_gui_images.py` — all 16 `bevel/*Active.png`
+  pressed-button images recolored cyan → bile yellow (logged in
+  ASSET_LICENSES.md, plain-git lines in .gitattributes).
+
+Checks:
+- `tests/mitoma/TutorialSlotTest.tscn` — 9/9 pass (slot position, one at a
+  time, restore, At Cursor, banner).
+- OnboardingCapture, 4 minutes as a new player: no tutorial-on-tutorial or
+  tutorial-on-bars overlaps. The bot cleared the glucose tutorial in ~50 s
+  (before: never in 4 minutes) and reached the reproduction and editor
+  tutorials.
+- Multicellular stage tutorials are not moved (separate tutorial scene).
+
+Perf (stationary / AI; floor 133 / 131), all on 12/14/2026, plugged in:
+- m7b-hud-tidy 124.5 / 135.4
+- m7b-hud-tidy-rerun 109.4 / 104.2
+- m7b-control-no-tidy (HudTidy removed) 80.6 / 33.8
+
+The control without MITOMA's HUD script scored worst, so the machine was
+slowing down (likely heat), not the code. HudTidy's per-frame cost is a loop over
+about 20 tutorial boxes. **Rerun the benchmark on a cool machine before merging.**

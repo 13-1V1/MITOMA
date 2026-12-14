@@ -61,6 +61,7 @@ UnHandledErrorsGUI="*res://src/engine/UnHandledErrorsGUI.tscn"
 DebugDrawer="*res://src/engine/DebugDrawer.tscn"
 PostStartupActions="*res://src/engine/PostStartupActions.cs"
 PadCursor="*res://src/mitoma/input/PadCursor.cs"
+HudTidy="*res://src/mitoma/hud/HudTidy.cs"
 
 [debug]
 
