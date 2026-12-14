@@ -58,3 +58,10 @@ merge-friendly rule in `CLAUDE.md`.
 ## Controller rumble
 
 Rumble on damage, engulf and death. New feedback, so not Pass 1 (parked from M7).
+
+## Early-game hand-holding and food (from M7b playtest)
+
+New player couldn't find enough food and felt the world was too hostile.
+Ideas: gentler default difficulty or more glucose near spawn, extra tutorial
+steps that point at food, fewer predators in the first minutes. Balance and
+tutorial logic, so not Pass 1. See docs/M7B_PLAN.md.
