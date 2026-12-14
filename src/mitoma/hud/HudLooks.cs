@@ -18,7 +18,7 @@ public static class HudLooks
     private const float GUIDE_LINE_WIDTH = 0.45f;
 
     // Banner: Thrive centers it at mid-screen with a 55 px font
-    private const float BANNER_ANCHOR_Y = 0.13f;
+    private const float BANNER_ANCHOR_Y = 0.145f;
     private const float BANNER_HALF_HEIGHT = 40.0f;
     private const int BANNER_FONT_SIZE = 34;
 

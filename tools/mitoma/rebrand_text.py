@@ -42,6 +42,14 @@ OVERRIDES = {
     "THRIVIN_ACHIEVEMENT": "Festerin'",
 }
 
+# Text MITOMA adds (new keys, appended to the end of the file if missing).
+NEW_ENTRIES = {
+    "MITOMA_GOAL_EVOLVE": "Ready to evolve. Press",
+    "MITOMA_GOAL_GAMETE": "Ready to release a gamete. Press",
+    "MITOMA_GOAL_LOW_ENERGY": "Low on energy. Find food.",
+    "MITOMA_GOAL_GROW": "Eat ammonia and phosphate to fill the ring ({0}%).",
+}
+
 # Sentences to cut out of otherwise fine text.
 REMOVALS = [
     " Or, if you share your save with the Thrive developers, the data might be fixable.",
@@ -103,6 +111,21 @@ def main():
         if new_lines != lines:
             changed += 1
             entries[index] = newline.join(new_lines)
+
+    for key, text in NEW_ENTRIES.items():
+        entry = 'msgid "%s"%smsgstr "%s"' % (key, newline, po_escape(text))
+        found = [i for i, e in enumerate(entries) if e.split(newline)[0] == 'msgid "%s"' % key]
+        if found:
+            old = entries[found[0]]
+            tail = old[len(old.rstrip(newline)):]
+            if old.rstrip(newline) != entry:
+                entries[found[0]] = entry + tail
+                changed += 1
+        else:
+            trailing = entries[-1].endswith(newline)
+            entries[-1] = entries[-1].rstrip(newline)
+            entries.append(entry + (newline if trailing else ""))
+            changed += 1
 
     io.open(PO_PATH, "w", encoding="utf-8", newline="").write((newline + newline).join(entries))
     print("entries changed: %d" % changed)

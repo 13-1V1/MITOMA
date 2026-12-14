@@ -46,6 +46,10 @@ public static class TutorialSlot
     // HUD panels the boxes keep clear of
     private static readonly List<Control> Obstacles = new();
 
+    /// <summary>True while a next-step tutorial box is fully on screen.</summary>
+    public static bool GoalBoxDrawn => GoalLane.Top is { } top && GodotObject.IsInstanceValid(top) &&
+        top.Scale.X > 0.5f && top.Modulate.A > 0.5f;
+
     public static void OnNodeAdded(TutorialDialog dialog)
     {
         if (!IsInMicrobeTutorialGui(dialog))

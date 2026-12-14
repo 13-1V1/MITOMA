@@ -24,6 +24,7 @@ public partial class HudTidy : Node
     {
         TutorialSlot.Update();
         HudLooks.Update();
+        GoalLine.Update();
     }
 
     private static void OnNodeAdded(Node node)
@@ -35,6 +36,9 @@ public partial class HudTidy : Node
                 break;
             case GuidanceLine line:
                 HudLooks.OnGuideLineAdded(line);
+                break;
+            case MicrobeHUD microbeHud:
+                GoalLine.OnHudAdded(microbeHud);
                 break;
             case MouseHoverPanel panel:
                 HudLooks.OnHoverPanelAdded(panel);

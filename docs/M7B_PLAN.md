@@ -131,3 +131,19 @@ Perf (stationary / AI; floor 133 / 131), all on 12/14/2026, plugged in:
 The control without MITOMA's HUD script scored worst, so the machine was
 slowing down (likely heat), not the code. HudTidy's per-frame cost is a loop over
 about 20 tutorial boxes. **Rerun the benchmark on a cool machine before merging.**
+
+### Goal line (added 12/14/2026, Brennan: "Yes, add it")
+
+`src/mitoma/hud/GoalLine.cs` — one line at the top centre of the microbe HUD,
+for players who closed or already saw the tutorials. Reads only what the game
+already shows; changes nothing:
+
+- editor button lit → "Ready to evolve. Press [Y / M]" (gamete wording for
+  sexual reproduction), using Thrive's KeyPrompt so the icon follows pad/keyboard
+- ATP under 25% → "Low on energy. Find food."
+- otherwise → "Eat ammonia and phosphate to fill the ring (N%)", N read from
+  the editor button's ring bars
+
+Hidden while a next-step tutorial box is drawn. Text keys `MITOMA_GOAL_*` are
+added by `rebrand_text.py` (NEW_ENTRIES, idempotent). Patch banner moved to
+anchor 0.145 to clear it. Test: `tests/mitoma/GoalLineTest.tscn` — 11/11.

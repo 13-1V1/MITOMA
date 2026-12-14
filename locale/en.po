@@ -11588,3 +11588,15 @@ msgstr "Zoom out"
 
 #~ msgid "OXYTOXY"
 #~ msgstr "OxyToxy"
+
+msgid "MITOMA_GOAL_EVOLVE"
+msgstr "Ready to evolve. Press"
+
+msgid "MITOMA_GOAL_GAMETE"
+msgstr "Ready to release a gamete. Press"
+
+msgid "MITOMA_GOAL_LOW_ENERGY"
+msgstr "Low on energy. Find food."
+
+msgid "MITOMA_GOAL_GROW"
+msgstr "Eat ammonia and phosphate to fill the ring ({0}%)."
