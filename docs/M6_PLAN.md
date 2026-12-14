@@ -59,3 +59,17 @@ pilus stab, ambiences; GUI hover-click, place ok / blocked, achievement.
 - No frame-rate check needed (same number of streams), but benchmark once.
 - Brennan listens to a short sample reel before merge (brief: show M2–M5;
   audio needs ears).
+
+## Music: Suno swap pending (after 12/25/2026)
+
+Brennan wants the final music from **Suno** (Pro plan — commercial rights).
+All 24 tracks were generated in the Suno workspace "Mitoma" (2 takes each);
+his liked takes are listed in `assets/mitoma/source/suno_picks.json`. The
+account had 1 download left, so the ACE-Step music stays in the game until
+downloads refresh on 12/25/2026. Then:
+
+1. Brennan likes his picks for the 4 still-open tracks.
+2. Download each pick as WAV into `C:\AI-Workbench\outputs\audio\mitoma_music\<name>.wav`
+   (same folder `make_music.py` reads).
+3. `python tools/mitoma/make_music.py` — levels each onto Thrive's path.
+4. Update the ASSET_LICENSES music row (Suno, Pro plan, owned by Brennan).
