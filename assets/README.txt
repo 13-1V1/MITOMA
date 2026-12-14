@@ -38,3 +38,14 @@ subfolders are licenses by their individual corporations.
 
 These icons and images have been used in compliance with the
 individual branding requirements of each corporation/license holder.
+
+MITOMA audio
+============
+
+- Menu and editor click sounds: Universal UI Soundpack by Nathan Gibson
+  (https://nathangibson.myportfolio.com), licensed CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). Pitched and filtered for MITOMA.
+- Ambience beds: built from NOX Essentials sound packs by Nox Sound (CC0).
+- Creature sound effects: generated for MITOMA with Stable Audio Open 1.0.
+- Music: generated for MITOMA with ACE-Step 1.5.
+See ASSET_LICENSES.md in the source repository for the full list.
