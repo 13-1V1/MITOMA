@@ -78,8 +78,10 @@ apply + `On…Toggled` handler in `OptionsMenu.cs`.
 | Focus navigation | `src/engine/GUIFocusSetter.cs`, `src/gui_common/FocusGrabber.tscn` |
 | Rebind UI | `src/engine/input/key_mapping/` |
 
-Thrive already has real controller support in gameplay and menus. No
-editor-specific gamepad code was found — that is the M7 gap to confirm.
+Thrive already had controller support in gameplay and menus. M7 adds:
+the pad map (`tools/mitoma/apply_pad_bindings.py`), the editor pad cursor
+(`src/mitoma/input/PadCursor.cs`) and the one-time saved-controls merge
+(`src/mitoma/input/MitomaPadDefaults.cs`). See `docs/M7_PLAN.md`.
 
 ## Branding and network (M1 targets)
 

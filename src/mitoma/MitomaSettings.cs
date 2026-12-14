@@ -33,6 +33,12 @@ public class MitomaSettings
     public bool Gore { get; set; } = true;
 
     /// <summary>
+    ///   Which version of MITOMA's controller defaults was merged into the saved controls
+    ///   (see <see cref="MitomaPadDefaults"/>). 0 = never.
+    /// </summary>
+    public int PadDefaultsVersion { get; set; }
+
+    /// <summary>
     ///   Changes a value, saves the file and tells listeners.
     /// </summary>
     public static void Set(Action<MitomaSettings> change)
