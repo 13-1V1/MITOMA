@@ -158,3 +158,12 @@ room does it go beside At Cursor, below the goal line and the message strip.
 Goal line, message text, bottom-right pieces and the screen edge all count as
 blocked. GoalLineTest recreates that screen with At Cursor 0/300/520 px tall
 and checks every pair — 59/59. TutorialSlotTest 17/17.
+
+### Playtest fix 12/14/2026 — error popup on entering the editor
+
+The stage leaves the scene tree while the editor is open; GoalLine and
+TutorialSlot kept measuring the screen every frame → "!is_inside_tree()"
+(9,716 times in Brennan's log) → Thrive's unhandled-error popup. All HUD
+measuring now checks the node is in the tree first. Test:
+`tests/mitoma/EditorRoundTripTest.tscn` (real editor entry) and `-- detach`
+(stage out and back, goal line returns) — both 0 errors.

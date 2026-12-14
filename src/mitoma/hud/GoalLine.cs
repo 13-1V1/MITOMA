@@ -40,9 +40,10 @@ public static class GoalLine
     public static string Text => panel is { Visible: true } && label != null ? label.Text : string.Empty;
 
     /// <summary>Screen rect of the line while it is shown, so tutorial boxes keep clear of it.</summary>
-    public static Rect2? Rect => panel != null && GodotObject.IsInstanceValid(panel) && panel.IsVisibleInTree() ?
-        panel.GetGlobalRect() :
-        null;
+    public static Rect2? Rect =>
+        panel != null && GodotObject.IsInstanceValid(panel) && panel.IsInsideTree() && panel.IsVisibleInTree() ?
+            panel.GetGlobalRect() :
+            null;
 
     public static void OnHudAdded(MicrobeHUD microbeHud)
     {
@@ -56,6 +57,13 @@ public static class GoalLine
         if (panel == null || !GodotObject.IsInstanceValid(panel) || hud == null || !GodotObject.IsInstanceValid(hud))
         {
             panel = null;
+            Current = Goal.None;
+            return;
+        }
+
+        // The stage (and its HUD) leaves the tree while the editor is open
+        if (!hud.IsInsideTree())
+        {
             Current = Goal.None;
             return;
         }

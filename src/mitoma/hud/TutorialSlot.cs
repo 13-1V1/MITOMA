@@ -128,19 +128,19 @@ public static class TutorialSlot
         GoalLane.Update();
         InfoLane.Update();
 
-        var blocked = Obstacles.Where(o => o.IsVisibleInTree()).Select(o => o.GetGlobalRect()).ToList();
+        var blocked = Obstacles.Where(Shown).Select(o => o.GetGlobalRect()).ToList();
         if (GoalLine.Rect is { } goalLine)
             blocked.Add(goalLine);
 
         blocked.AddRange(MessageTextRects());
 
-        if (GoalLane.Top is { } goal)
+        if (GoalLane.Top is { } goal && Shown(goal))
         {
             Place(goal, GoalSpots(goal), blocked);
             blocked.Add(new Rect2(goal.Position, goal.Size));
         }
 
-        if (InfoLane.Top is { } info)
+        if (InfoLane.Top is { } info && Shown(info))
             Place(info, InfoSpots(info), blocked);
     }
 
@@ -169,9 +169,9 @@ public static class TutorialSlot
         float homeY = screen.Y * anchorTop + home.Y;
 
         // Right edge, slid up or down to fit between At Cursor and the health/ATP/population pieces
-        var hover = Obstacles.FirstOrDefault(o => o is MouseHoverPanel && o.IsVisibleInTree());
+        var hover = Obstacles.FirstOrDefault(o => o is MouseHoverPanel && Shown(o));
         float highest = hover != null ? hover.GetGlobalRect().End.Y + MARGIN * 2 : TOP;
-        float lowest = BottomRightPieces.Where(p => GodotObject.IsInstanceValid(p) && p.IsVisibleInTree())
+        float lowest = BottomRightPieces.Where(Shown)
             .Select(p => p.GetGlobalRect().Position.Y).DefaultIfEmpty(screen.Y).Min() - MARGIN * 2 - box.Size.Y;
         yield return new Vector2(rightX, lowest >= highest ? Mathf.Clamp(homeY, highest, lowest) : homeY);
 
@@ -188,10 +188,16 @@ public static class TutorialSlot
         }
     }
 
+    // On screen right now; false while the stage is out of the tree (editor open), where measuring errors
+    private static bool Shown(Control control)
+    {
+        return GodotObject.IsInstanceValid(control) && control.IsInsideTree() && control.IsVisibleInTree();
+    }
+
     // Each message label spans the full width with centred text; only the text part counts
     private static IEnumerable<Rect2> MessageTextRects()
     {
-        if (messages == null || !GodotObject.IsInstanceValid(messages) || !messages.IsVisibleInTree())
+        if (messages == null || !Shown(messages))
             yield break;
 
         foreach (var child in messages.GetChildren())
@@ -297,7 +303,7 @@ public static class TutorialSlot
 
             foreach (var dialog in priority.Keys)
             {
-                bool visible = dialog.IsVisibleInTree();
+                bool visible = dialog.IsInsideTree() && dialog.IsVisibleInTree();
 
                 if (visible && !openedAt.ContainsKey(dialog))
                 {
