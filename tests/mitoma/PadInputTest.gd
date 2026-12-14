@@ -4,13 +4,16 @@
 # M7 sandbox: checks the controller map and the editor pad cursor with fake
 # controller input (no real pad needed). Runs windowed because the pad cursor
 # moves the real mouse pointer - don't touch the mouse while it runs.
-#   godot --path . res://tests/mitoma/PadInputTest.tscn
+#   godot --path . res://tests/mitoma/PadInputTest.tscn [-- multicellular]
+# With "multicellular" it opens that editor instead and only checks the map
+# and that the stick drives the pointer there.
 # Prints "PAD TEST: N checks, M failed", saves tests/tools/shots/m7_*.png and
 # quits with code 1 on failure.
 extends Node
 
 const SHOTS := "res://tests/tools/shots"
 const EDITOR_STARTER := "res://src/stage_starters/MicrobeEditorStarter.tscn"
+const MULTICELL_STARTER := "res://src/stage_starters/MulticellularEditorStarter.tscn"
 
 # Same map as tools/mitoma/apply_pad_bindings.py: action -> [button] or [axis, sign]
 const MAP := {
@@ -65,12 +68,13 @@ func _run() -> void:
 	get_parent().remove_child(self)
 	tree.root.add_child(self)
 	tree.current_scene = null
-	var starter: Node = (load(EDITOR_STARTER) as PackedScene).instantiate()
+	var multicell := OS.get_cmdline_user_args().has("multicellular")
+	var starter: Node = (load(MULTICELL_STARTER if multicell else EDITOR_STARTER) as PackedScene).instantiate()
 	tree.root.add_child(starter)
 	tree.current_scene = starter
 
 	var editor := await _wait_for_editor()
-	_check(editor != null, "microbe editor loaded")
+	_check(editor != null, "editor loaded: %s" % (editor.name if editor != null else "none"))
 	if editor == null:
 		_finish()
 		return
@@ -84,6 +88,10 @@ func _run() -> void:
 	var moved := get_viewport().get_mouse_position()
 	_check(moved.x > start.x + 20, "left stick moves the pointer (%s -> %s)" % [start, moved])
 	_check(cursor.get("Awake") == true, "cursor is awake after stick input")
+	if multicell:
+		await _shot("m7_multicellular")
+		_finish()
+		return
 
 	# 2. Drive to the cell editor tab and press A
 	var tab := tree.root.find_child("CellEditorButton", true, false) as Control
