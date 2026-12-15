@@ -63,6 +63,19 @@ public static class HudLooks
             label.Visible = false;
     }
 
+    /// <summary>
+    ///   Fossil buttons float over creatures when paused. Thrive draws their layer last, so one can sit on top of a
+    ///   panel; drawing it first puts the panels on top instead.
+    /// </summary>
+    public static void OnHudAdded(Control hud)
+    {
+        hud.Ready += () =>
+        {
+            if (hud.GetNodeOrNull("FossilisationButtonLayer") is { } layer)
+                hud.MoveChild(layer, 0);
+        };
+    }
+
     public static void OnPatchBannerAdded(PatchNameOverlay banner)
     {
         banner.AnchorTop = banner.AnchorBottom = BANNER_ANCHOR_Y;

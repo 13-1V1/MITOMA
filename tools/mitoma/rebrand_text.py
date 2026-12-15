@@ -47,11 +47,14 @@ NEW_ENTRIES = {
     "MITOMA_GOAL_EVOLVE": "Ready to evolve. Press",
     "MITOMA_GOAL_GAMETE": "Ready to release a gamete. Press",
     "MITOMA_GOAL_LOW_ENERGY": "Low on energy. Find food.",
+    "MITOMA_GOAL_RESPAWN": "Your cell died. A new one is on its way.",
     "MITOMA_GOAL_GROW": "Eat ammonia and phosphate to fill the ring ({0}%).",
 }
 
 # Sentences to cut out of otherwise fine text.
 REMOVALS = [
+    # MITOMA supports controllers fully (M7); a new player shouldn't be told otherwise.
+    "WARNING: controller input is experimental and not fully usable (without a touch pad), also expect bugs\\n",
     " Or, if you share your save with the Thrive developers, the data might be fixable.",
 ]
 

@@ -4315,7 +4315,7 @@ msgstr ""
 msgid "MICROBE_STAGE_CONTROL_TEXT_CONTROLLER"
 msgstr ""
 "To control your cell, use the controls shown around your cell to move, and the other stick to point the cell.\n"
-"WARNING: controller input is experimental and not fully usable (without a touch pad), also expect bugs\n"
+""
 "Try all of the directions for a few seconds to continue."
 
 msgid "MICROBE_STAGE_HEALTH_TEXT"
@@ -11600,3 +11600,6 @@ msgstr "Low on energy. Find food."
 
 msgid "MITOMA_GOAL_GROW"
 msgstr "Eat ammonia and phosphate to fill the ring ({0}%)."
+
+msgid "MITOMA_GOAL_RESPAWN"
+msgstr "Your cell died. A new one is on its way."

@@ -157,7 +157,7 @@ public static class TutorialSlot
     {
         var screen = box.GetViewportRect().Size;
         yield return new Vector2(MARGIN, TOP);
-        yield return new Vector2((screen.X - box.Size.X) / 2, TOP);
+        yield return new Vector2((screen.X - box.Size.X) / 2, Mathf.Max(TOP, GoalLine.ReservedBottom));
     }
 
     private static IEnumerable<Vector2> InfoSpots(Control box)
@@ -170,7 +170,7 @@ public static class TutorialSlot
 
         // Right edge, slid up or down to fit between At Cursor and the health/ATP/population pieces
         var hover = Obstacles.FirstOrDefault(o => o is MouseHoverPanel && Shown(o));
-        float highest = hover != null ? hover.GetGlobalRect().End.Y + MARGIN * 2 : TOP;
+        float highest = hover != null ? hover.GetGlobalRect().End.Y + MARGIN * 2 : GoalLine.ReservedBottom;
         float lowest = BottomRightPieces.Where(Shown)
             .Select(p => p.GetGlobalRect().Position.Y).DefaultIfEmpty(screen.Y).Min() - MARGIN * 2 - box.Size.Y;
         yield return new Vector2(rightX, lowest >= highest ? Mathf.Clamp(homeY, highest, lowest) : homeY);
@@ -178,7 +178,7 @@ public static class TutorialSlot
         // No room on the right: beside At Cursor, well below the goal line; never across the top centre
         if (hover != null)
         {
-            float belowLine = GoalLine.Rect is { } line ? line.End.Y + MARGIN * 2 : TOP;
+            float belowLine = Mathf.Max(TOP, GoalLine.ReservedBottom);
             float besideX = hover.GetGlobalRect().Position.X - MARGIN * 2 - box.Size.X;
             yield return new Vector2(besideX, belowLine);
 

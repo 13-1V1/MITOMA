@@ -32,6 +32,14 @@ func _run() -> void:
 	tree.current_scene = starter
 	await _wait(12.0)
 
+	# Thrive shows the statistics panel partway through the tutorial; show it now
+	# so every tutorial box gets checked against it
+	for n in tree.root.find_children("*", "Control", true, false):
+		var s: Script = n.get_script()
+		if s != null and s.resource_path.ends_with("/CellEditorComponent.cs"):
+			n.call("ShowStatisticsPanel", false)
+	await _wait(1.0)
+
 	for i in 15:
 		await _sample("idle %d" % i)
 		await _wait(1.0)
@@ -63,7 +71,10 @@ func _sample(label: String) -> void:
 		if script == null:
 			continue
 		var path := script.resource_path
-		if not (path.ends_with("TutorialDialog.cs") or path.ends_with("ControlHighlight.cs")):
+		if path.ends_with("OrganismStatisticsPanel.cs"):
+			boxes["StatsPanel"] = c.get_global_rect()
+			continue
+		if not path.ends_with("TutorialDialog.cs"):
 			continue
 		if c.modulate.a < 0.05 or c.scale.x < 0.05:
 			continue

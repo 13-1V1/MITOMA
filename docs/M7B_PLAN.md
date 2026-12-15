@@ -167,3 +167,23 @@ TutorialSlot kept measuring the screen every frame → "!is_inside_tree()"
 measuring now checks the node is in the tree first. Test:
 `tests/mitoma/EditorRoundTripTest.tscn` (real editor entry) and `-- detach`
 (stage out and back, goal line returns) — both 0 errors.
+
+### Grok bot test fixes 12/14/2026
+
+- Controller tutorial: "controller input is experimental" line removed
+  (`rebrand_text.py` REMOVALS).
+- Goal line while dead: "Your cell died. A new one is on its way." (hidden if
+  a blocking window such as extinction is up). Boxes under the line keep a
+  reserved 12 px gap even while it's briefly hidden.
+- "Saving succeeded" moved to a band below the cell (56–72% height), clear of
+  the message lines (`OverlayPlacement`).
+- "No longer eligible for achievements" (cheats only): original made
+  see-through, a twin label shows above the hotbar (`OverlayPlacement`).
+- Fossil buttons: their layer is drawn first so HUD panels sit on top.
+- Editor tutorial boxes slide off Cell Statistics, keep clear of the cell at
+  screen centre and the parts list; if the gap is narrow the box gets
+  narrower and taller instead of scrolling (`EditorTutorialDodge`).
+  EditorTutorialProbe now forces the stats panel on: no overlaps.
+- Not visually checked yet: save overlay, achievements twin, fossil layer,
+  respawn line. Still to do: rotate glyph size, Confirm hint, loading screen.
+- Starvation at the vent start → `docs/PASS2_IDEAS.md` (balance).

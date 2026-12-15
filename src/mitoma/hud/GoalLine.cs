@@ -15,7 +15,9 @@ public static class GoalLine
     private const string KEY_PROMPT_SCENE = "res://src/gui_common/KeyPrompt.tscn";
     private const float LOW_ENERGY = 0.25f;
     private const float TOP = 10;
+    private const float GAP = 12;
 
+    private static float lastBottom = TOP + 40;
     private static PanelContainer? panel;
     private static Label? label;
     private static KeyPrompt? keyPrompt;
@@ -31,7 +33,14 @@ public static class GoalLine
         ReleaseGamete,
         LowEnergy,
         Grow,
+        Respawning,
     }
+
+    /// <summary>
+    ///   Lowest screen Y the line uses, plus a gap; boxes placed under the line start here even while it is hidden
+    ///   for a moment, so it never reappears pressed against them.
+    /// </summary>
+    public static float ReservedBottom => lastBottom + GAP;
 
     /// <summary>The goal currently shown, for tests.</summary>
     public static Goal Current { get; private set; }
@@ -86,6 +95,9 @@ public static class GoalLine
             case Goal.LowEnergy:
                 SetLine(Localization.Translate("MITOMA_GOAL_LOW_ENERGY"), false);
                 break;
+            case Goal.Respawning:
+                SetLine(Localization.Translate("MITOMA_GOAL_RESPAWN"), false);
+                break;
             case Goal.Grow:
                 SetLine(Localization.Translate("MITOMA_GOAL_GROW").FormatSafe(Mathf.RoundToInt(growth * 100)),
                     false);
@@ -95,14 +107,19 @@ public static class GoalLine
         // Keep centred as the text width changes
         panel.ResetSize();
         panel.Position = new Vector2((panel.GetViewportRect().Size.X - panel.Size.X) / 2, TOP);
+        lastBottom = Mathf.Max(lastBottom, TOP + panel.Size.Y);
     }
 
     private static Goal PickGoal(out float growth)
     {
         growth = 0;
 
-        if (hud!.GetParent() is not MicrobeStage stage || !stage.HasAlivePlayer || stage.MovingToEditor)
+        if (hud!.GetParent() is not MicrobeStage stage || stage.MovingToEditor)
             return Goal.None;
+
+        // Dead: say a new cell is coming, unless a blocking window (extinction) is up
+        if (!stage.HasAlivePlayer)
+            return ModalManager.Instance.IsTopMostPopupExclusive ? Goal.None : Goal.Respawning;
 
         if (editorButton != null && GodotObject.IsInstanceValid(editorButton) && !editorButton.Disabled)
             return stage.PlayerUsesSexualReproduction() ? Goal.ReleaseGamete : Goal.Evolve;

@@ -65,3 +65,11 @@ New player couldn't find enough food and felt the world was too hostile.
 Ideas: gentler default difficulty or more glucose near spawn, extra tutorial
 steps that point at food, fewer predators in the first minutes. Balance and
 tutorial logic, so not Pass 1. See docs/M7B_PLAN.md.
+
+## Vent start is too harsh for a first-time player
+
+Grok bot test 12/14/2026: a first-time player at the vent start starved in
+about 3 minutes. Brennan hit the same wall ("couldn't find enough to grow").
+Pass 1 can't touch balance. Options for Pass 2: more glucose near the
+spawn for generation 1, slower ATP drain while tutorials are on, or a
+"gentle start" difficulty preset as the default for new players.

@@ -5,7 +5,8 @@ using Godot;
 
 /// <summary>
 ///   Autoload that tidies Thrive's HUD without editing Thrive's scenes: it watches nodes entering the tree and
-///   hands the ones it cares about to <see cref="HudLooks"/> and <see cref="TutorialSlot"/>.
+///   hands the ones it cares about to <see cref="HudLooks"/>, <see cref="TutorialSlot"/>, <see cref="GoalLine"/>
+///   and <see cref="OverlayPlacement"/>.
 /// </summary>
 public partial class HudTidy : Node
 {
@@ -13,6 +14,10 @@ public partial class HudTidy : Node
     {
         ProcessMode = ProcessModeEnum.Always;
         GetTree().NodeAdded += OnNodeAdded;
+
+        // Autoloads that came before this one were added before we started watching
+        if (GetTree().Root.FindChild("SaveStatusOverlay", true, false) is SaveStatusOverlay overlay)
+            OverlayPlacement.OnSaveOverlayAdded(overlay);
     }
 
     public override void _ExitTree()
@@ -25,6 +30,8 @@ public partial class HudTidy : Node
         TutorialSlot.Update();
         HudLooks.Update();
         GoalLine.Update();
+        OverlayPlacement.Update();
+        EditorTutorialDodge.Update();
     }
 
     private static void OnNodeAdded(Node node)
@@ -33,6 +40,7 @@ public partial class HudTidy : Node
         {
             case TutorialDialog dialog:
                 TutorialSlot.OnNodeAdded(dialog);
+                EditorTutorialDodge.OnDialogAdded(dialog);
                 break;
             case GuidanceLine line:
                 HudLooks.OnGuideLineAdded(line);
@@ -40,6 +48,7 @@ public partial class HudTidy : Node
             case MicrobeHUD microbeHud:
                 GoalLine.OnHudAdded(microbeHud);
                 TutorialSlot.OnHudAdded(microbeHud);
+                HudLooks.OnHudAdded(microbeHud);
                 break;
             case HUDMessages messages:
                 TutorialSlot.SetMessages(messages);
@@ -53,6 +62,15 @@ public partial class HudTidy : Node
                 break;
             case PatchNameOverlay banner:
                 HudLooks.OnPatchBannerAdded(banner);
+                break;
+            case OrganismStatisticsPanel statsPanel:
+                EditorTutorialDodge.OnStatsPanelAdded(statsPanel);
+                break;
+            case SaveStatusOverlay overlay:
+                OverlayPlacement.OnSaveOverlayAdded(overlay);
+                break;
+            case Label label:
+                OverlayPlacement.OnLabelAdded(label);
                 break;
         }
     }
