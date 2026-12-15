@@ -20,6 +20,14 @@ ENCYCLOPEDIA = "Codex"
 # Text that talks about the real Thrive project or its team. A blind swap
 # would make false claims about MITOMA, so these get written out by hand.
 OVERRIDES = {
+    # M8: the Thrive website/wiki links are removed from the Museum home page.
+    "THRIVEOPEDIA_HOME_INFO": (
+        "The Codex is the central library and information store for MITOMA content. Here you'll find the "
+        "answers to any question you might have about the game, your current world, or the MITOMA "
+        "development project.\n\nFor the moment, the Codex is relatively bare, but you can still explore "
+        "several pages using the page tree and navigation buttons. Note that pages relating to a specific "
+        "game in progress will only be shown when the Codex is opened via the in-game pause menu."
+    ),
     "EASTEREGG_MESSAGE_6": "Fun Fact: MITOMA is built on Thrive, an open source game by Revolutionary Games Studio.",
     "EASTEREGG_MESSAGE_8": "Fun Fact: every cell you tear open was somebody's best attempt at staying alive.",
     "EASTEREGG_MESSAGE_9": "Fun Fact: MITOMA is made with the open source Godot engine, and all the game code can be "

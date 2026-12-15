@@ -429,7 +429,7 @@ public partial class Thriveopedia : ControlWithInput, ISpeciesDataProvider
         pageTitle.Text = SelectedPage.TranslatedPageName;
         SelectInTreeWithoutEvent(SelectedPage);
 
-        viewOnlineButton.Visible = SelectedPage is ThriveopediaWikiPage;
+        viewOnlineButton.Visible = MitomaBrand.SHOW_THRIVE_COMMUNITY_LINKS && SelectedPage is ThriveopediaWikiPage;
     }
 
     /// <summary>
