@@ -36,6 +36,30 @@ OVERRIDES = {
     "DEVELOPMENT_SUPPORTED_BY": "MITOMA by Brennan Meyer  |  Thrive development supported by "
     "Revolutionary Games Studio ry",
     "LICENSES_COVERING_THRIVE": "Licenses covering MITOMA and Thrive, the game it is based on, are shown here",
+    # Pass 2: shorter first-time tutorial text, in MITOMA's voice, controller-friendly (12/14/2026)
+    "MICROBE_STAGE_INITIAL": "Deep under an alien sea, the vents have cooked up something new.\n\nYou.\n\n"
+    "Eat. Grow. Split. Everything else down here is trying to do the same, and some of it will try it on you.",
+    "MICROBE_STAGE_CONTROL_TEXT": "Move with [thrive:input]g_move_forward[/thrive:input] [thrive:input]g_move_left[/thrive:input] [thrive:input]g_move_backwards[/thrive:input] [thrive:input]g_move_right[/thrive:input].\n\nMove around for a few seconds to continue.",
+    "MICROBE_STAGE_CONTROL_TEXT_CONTROLLER": "Move with the left stick. Point your cell with the right stick.\n\n"
+    "Move around for a few seconds to continue.",
+    "MICROBE_STAGE_COLLECT_TEXT": "You run on energy ([thrive:compound type=\"atp\"][/thrive:compound]), made from sugar ([thrive:compound type=\"glucose\"][/thrive:compound]).\n\nFollow the line to the white "
+    "cloud of sugar and swim into it.",
+    "MICROBE_STAGE_COLLECT_SEARCH_TEXT": "You run on energy ([thrive:compound type=\"atp\"][/thrive:compound]), made from sugar ([thrive:compound type=\"glucose\"][/thrive:compound]).\n\nNo sugar nearby. "
+    "Swim around until you find a white cloud of it.",
+    "MICROBE_STAGE_HEALTH_TEXT": "Bottom right: your health and energy ([thrive:compound type=\"atp\"][/thrive:compound]).\nNo energy, and you start losing health. "
+    "No health, and you die.",
+    "TUTORIAL_MICROBE_STAGE_REPRODUCE_TEXT": "Sugar keeps you alive. To split, you also need ammonia ([thrive:compound type=\"ammonia\"][/thrive:compound]) and "
+    "phosphate ([thrive:compound type=\"phosphates\"][/thrive:compound]).\n\nThe orange and purple bars, bottom right, show how close you are.",
+    "TUTORIAL_MICROBE_STAGE_EDITOR_BUTTON_TUTORIAL": "You're ready to split.\n\nPress [thrive:input]g_reproduce[/thrive:input] or the big button, "
+    "bottom right, to evolve.",
+    "TUTORIAL_MICROBE_STAGE_HELP_MENU_AND_ZOOM": "Lost? The ? button, bottom left, opens help.\n\n"
+    "Zoom out with [thrive:input]g_zoom_out[/thrive:input].",
+    "TUTORIAL_MICROBE_STAGE_ENVIRONMENT_PANEL": "The [b]environment panel[/b] on the left shows local conditions.\n\n"
+    "Cells that live on sunlight go hungry at night unless they store enough to last.",
+    "TUTORIAL_MICROBE_STAGE_MEMBER_DIED": "One of your kind just died. Deaths shrink your population, which you'll "
+    "see in the editor.",
+    "TUTORIAL_MICROBE_STAGE_PAUSING": "Press [thrive:input]g_pause[/thrive:input] to pause, then again to resume. While paused you can fossilize "
+    "species you find interesting.",
     # Buttons and an achievement that pun on the Thrive name.
     "BEGIN_THRIVING": "Begin Evolving",
     "CONTINUE_THRIVING": "Continue Evolving",

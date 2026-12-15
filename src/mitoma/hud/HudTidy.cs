@@ -42,6 +42,7 @@ public partial class HudTidy : Node
             case TutorialDialog dialog:
                 TutorialSlot.OnNodeAdded(dialog);
                 EditorTutorialDodge.OnDialogAdded(dialog);
+                HudLooks.OnTutorialDialogAdded(dialog);
                 break;
             case GuidanceLine line:
                 HudLooks.OnGuideLineAdded(line);

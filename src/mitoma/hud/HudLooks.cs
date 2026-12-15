@@ -12,6 +12,8 @@ using Godot;
 /// </summary>
 public static class HudLooks
 {
+    private const float WELCOME_HEIGHT = 330;
+
     private const string GUIDE_LINE_SHADER = "res://shaders/mitoma/GuideLine.gdshader";
 
     // Half-width of the wedge's base; Thrive's is 0.3
@@ -61,6 +63,17 @@ public static class HudLooks
         var label = panel.GetNodeOrNull<Control>("MarginContainer/VBoxContainer/NothingHere/NothingHereLabel");
         if (label != null)
             label.Visible = false;
+    }
+
+    /// <summary>
+    ///   The welcome box was sized for Thrive's long intro; MITOMA's is a few lines, so let it shrink to fit.
+    /// </summary>
+    public static void OnTutorialDialogAdded(TutorialDialog dialog)
+    {
+        if (dialog.Name != "MicrobeWelcome")
+            return;
+
+        dialog.CustomMinimumSize = new Vector2(dialog.CustomMinimumSize.X, WELCOME_HEIGHT);
     }
 
     /// <summary>True if any guide line other than <paramref name="except"/> is on screen.</summary>
