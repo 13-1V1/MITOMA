@@ -7,7 +7,7 @@ gameplay and balance changes are allowed, one feature branch at a time
 (`p2-…`), each agreed with Brennan before building. Ideas live in
 `docs/PASS2_IDEAS.md` (what's built is logged at its end; gameplay code is
 in `src/mitoma/gameplay/`). Pass 1 leftovers still open: rotate-glyph size,
-editor Confirm hint, loading-screen art, M8 verify.
+editor Confirm hint, M8 verify.
 
 ## Where things are
 

@@ -11585,3 +11585,6 @@ msgstr "Heritage: {0} is now available in the editor."
 
 msgid "MITOMA_GOAL_POISONED"
 msgstr "The yellow clouds are poisoning you. Swim clear of them."
+
+msgid "MITOMA_ART"
+msgstr "MITOMA Field Footage"

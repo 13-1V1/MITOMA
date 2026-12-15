@@ -74,6 +74,7 @@ OVERRIDES = {
 
 # Text MITOMA adds (new keys, appended to the end of the file if missing).
 NEW_ENTRIES = {
+    "MITOMA_ART": "MITOMA Field Footage",
     "MITOMA_GOAL_EVOLVE": "Ready to evolve. Press",
     "MITOMA_GOAL_GAMETE": "Ready to release a gamete. Press",
     "MITOMA_GOAL_LOW_ENERGY": "Low on energy. Find food.",
