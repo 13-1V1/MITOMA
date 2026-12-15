@@ -290,7 +290,7 @@ public partial class LoadingScreen : Control
     public void RandomizeArt()
     {
         var gameStateName = CurrentlyLoadingGameState.ToString();
-        var gallery = SimulationParameters.Instance.GetGallery("ConceptArt");
+        var gallery = SimulationParameters.Instance.GetGallery(MitomaBrand.LOADING_GALLERY);
 
         if (!string.IsNullOrWhiteSpace(OverrideTips))
         {

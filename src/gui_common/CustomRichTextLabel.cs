@@ -521,7 +521,7 @@ public partial class CustomRichTextLabel : RichTextLabel
                 }
 
                 // TODO: add support for showing the overlay image / text saying the direction for axis type inputs
-                output = GetResizedImage(KeyPromptHelper.GetPathForAction(input).Primary, 30, 0);
+                output = GetResizedImage(KeyPromptHelper.GetPathForAction(input).Primary, MitomaBrand.INPUT_GLYPH_SIZE, 0);
 
                 break;
             }

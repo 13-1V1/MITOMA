@@ -21,6 +21,18 @@ public static class MitomaBrand
     /// </summary>
     public const bool THRIVE_NEWS_FEED_ALLOWED = false;
 
+    /// <summary>
+    ///   Size of button pictures inside text (tutorials). Thrive uses 30; the pad shoulder pictures only fill half
+    ///   their image, so at 30 LB/RB read as tiny.
+    /// </summary>
+    public const int INPUT_GLYPH_SIZE = 42;
+
+    /// <summary>
+    ///   Gallery the loading screen picks its picture from. "MitomaArt" is MITOMA's own art, written into
+    ///   gallery.json by tools/mitoma/install_loading_art.py. Set to "ConceptArt" for Thrive's.
+    /// </summary>
+    public const string LOADING_GALLERY = "MitomaArt";
+
     /// <summary>The player's first species (Thrive's is "Primum thrivium").</summary>
     public const string STARTING_GENUS = "Primum";
 

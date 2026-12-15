@@ -837,5 +837,125 @@
         ]
       }
     }
+  },
+  "MitomaArt": {
+    "Name": "MITOMA_ART",
+    "AssetCategories": {
+      "MicrobeStage": {
+        "Name": "MICROBE_STAGE",
+        "Assets": [
+          {
+            "Title": "Engulfment",
+            "Artist": "MITOMA",
+            "ResourcePath": "res://assets/mitoma/textures/loading/engulfment.jpg"
+          },
+          {
+            "Title": "Vent Bloom",
+            "Artist": "MITOMA",
+            "ResourcePath": "res://assets/mitoma/textures/loading/vent_bloom.jpg"
+          },
+          {
+            "Title": "Dividing",
+            "Artist": "MITOMA",
+            "ResourcePath": "res://assets/mitoma/textures/loading/dividing.jpg"
+          }
+        ]
+      },
+      "MulticellularStage": {
+        "Name": "MULTICELLULAR_STAGE",
+        "Assets": [
+          {
+            "Title": "Colony",
+            "Artist": "MITOMA",
+            "ResourcePath": "res://assets/mitoma/textures/loading/colony.jpg"
+          },
+          {
+            "Title": "Feeding Mass",
+            "Artist": "MITOMA",
+            "ResourcePath": "res://assets/mitoma/textures/loading/feeding_mass.jpg"
+          },
+          {
+            "Title": "Bud",
+            "Artist": "MITOMA",
+            "ResourcePath": "res://assets/mitoma/textures/loading/bud.jpg"
+          }
+        ]
+      },
+      "MacroscopicStage": {
+        "Name": "MACROSCOPIC_STAGE",
+        "Assets": [
+          {
+            "Title": "First Crawler",
+            "Artist": "MITOMA",
+            "ResourcePath": "res://assets/mitoma/textures/loading/first_crawler.jpg"
+          },
+          {
+            "Title": "Shoal",
+            "Artist": "MITOMA",
+            "ResourcePath": "res://assets/mitoma/textures/loading/shoal.jpg"
+          }
+        ]
+      },
+      "General": {
+        "Name": "GENERAL",
+        "Assets": [
+          {
+            "Title": "Engulfment",
+            "Artist": "MITOMA",
+            "ResourcePath": "res://assets/mitoma/textures/loading/engulfment.jpg"
+          },
+          {
+            "Title": "Vent Bloom",
+            "Artist": "MITOMA",
+            "ResourcePath": "res://assets/mitoma/textures/loading/vent_bloom.jpg"
+          },
+          {
+            "Title": "Dividing",
+            "Artist": "MITOMA",
+            "ResourcePath": "res://assets/mitoma/textures/loading/dividing.jpg"
+          },
+          {
+            "Title": "Colony",
+            "Artist": "MITOMA",
+            "ResourcePath": "res://assets/mitoma/textures/loading/colony.jpg"
+          },
+          {
+            "Title": "Feeding Mass",
+            "Artist": "MITOMA",
+            "ResourcePath": "res://assets/mitoma/textures/loading/feeding_mass.jpg"
+          },
+          {
+            "Title": "Bud",
+            "Artist": "MITOMA",
+            "ResourcePath": "res://assets/mitoma/textures/loading/bud.jpg"
+          },
+          {
+            "Title": "First Crawler",
+            "Artist": "MITOMA",
+            "ResourcePath": "res://assets/mitoma/textures/loading/first_crawler.jpg"
+          },
+          {
+            "Title": "Shoal",
+            "Artist": "MITOMA",
+            "ResourcePath": "res://assets/mitoma/textures/loading/shoal.jpg"
+          },
+          {
+            "Title": "Vent Field",
+            "Artist": "MITOMA",
+            "ResourcePath": "res://assets/textures/gui/BG_Menu01.png"
+          },
+          {
+            "Title": "Microscope Slide",
+            "Artist": "MITOMA",
+            "ResourcePath": "res://assets/textures/gui/BG_Menu02.png"
+          },
+          {
+            "Title": "Hot Vents",
+            "Artist": "MITOMA",
+            "ResourcePath": "res://assets/textures/gui/BG_Menu03.png"
+          }
+        ]
+      }
+    }
   }
 }
