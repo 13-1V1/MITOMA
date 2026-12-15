@@ -6,8 +6,8 @@ support only. **Pass 2 started 12/14/2026** (Brennan: "Start Pass 2 now"):
 gameplay and balance changes are allowed, one feature branch at a time
 (`p2-…`), each agreed with Brennan before building. Ideas live in
 `docs/PASS2_IDEAS.md` (what's built is logged at its end; gameplay code is
-in `src/mitoma/gameplay/`). Pass 1 leftovers still open: rotate-glyph size,
-editor Confirm hint, M8 verify.
+in `src/mitoma/gameplay/`). Pass 1 is complete except Brennan's real-pad
+playthrough (checklist in `docs/M8_PLAN.md`).
 
 ## Where things are
 
@@ -31,7 +31,9 @@ by `make_ambience.py`, `make_sfx.py` + `dubfx.py`, `make_music.py`; Suno music s
 pending after 12/25/2026, see `docs/M6_PLAN.md`). M7 controller — done (`apply_pad_bindings.py`,
 `src/mitoma/input/`; tests `PadInputTest`, `FocusSweepTest`; real-pad playtest
 still to do). M7b HUD/onboarding — built (`src/mitoma/hud/`, `HudTidy` autoload;
-tests `OnboardingCapture`, `TutorialSlotTest`, `GoalLineTest`, `EditorRoundTripTest`; see `docs/M7B_PLAN.md`). Next: M8 verify.
+tests `OnboardingCapture`, `TutorialSlotTest`, `GoalLineTest`, `EditorRoundTripTest`; see `docs/M7B_PLAN.md`). M8 verify — done 12/15/2026 except the real-pad
+playthrough (`docs/M8_PLAN.md`; `BrandSweep` test; perf 159/148). Pass 1 loading-screen
+art: `install_loading_art.py`, `MitomaBrand.LOADING_GALLERY`.
 Show screenshots at the end of M2–M5 before moving on.
 
 ## Rules for changes

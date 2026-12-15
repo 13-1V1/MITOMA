@@ -79,3 +79,17 @@ main control 103.06 / 116.04; branch 113.02 / 134.18 and 97.73 / 85.63
 (stationary / AI microbes). Branch matches main, so no regression shown, but
 not proven within 10% of baseline. Merged on Brennan's OK. Rerun on a cool,
 plugged-in machine.
+
+## M8 verify (12/15/2026, plugged in, cool)
+
+Branch `m8-verify` = all of main (M7b, Pass 2, Pass 1 leftovers) + M8 fixes.
+
+| Run | Stationary | AI | Spawns | Stress avg | Stress min | Deaths min |
+|---|---|---|---|---|---|---|
+| m8-verify | 159.04 | 147.55 | 2440 | 87.27 | 54 | 68 |
+
+Stationary and AI are above Thrive's own baseline (147.82 / 145.61), so
+the 12/15 hot-machine numbers were heat, not MITOMA. Spawns and stress avg
+clear their floors. Deaths min (68 vs 72) is the usual noisy number
+(12–80 in every build so far). Result:
+`tests/perf/results/m8-verify_2026-12-15T12-04-15.txt`.
