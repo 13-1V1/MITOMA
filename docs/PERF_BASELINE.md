@@ -71,3 +71,11 @@ Spawns/stress swing wildly run to run on this machine in both builds.
 
 All above the floors except deaths min (66 vs 72), which swings 12–78 run
 to run in every build so far; M5 doesn't touch death visuals.
+
+## M7b + Pass 2 merge (12/15/2026)
+
+Hot machine, all runs below the floors, including main without the new work:
+main control 103.06 / 116.04; branch 113.02 / 134.18 and 97.73 / 85.63
+(stationary / AI microbes). Branch matches main, so no regression shown, but
+not proven within 10% of baseline. Merged on Brennan's OK. Rerun on a cool,
+plugged-in machine.
