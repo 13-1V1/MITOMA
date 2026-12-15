@@ -21,6 +21,11 @@ public static class MitomaBrand
     /// </summary>
     public const bool THRIVE_NEWS_FEED_ALLOWED = false;
 
+    /// <summary>The player's first species (Thrive's is "Primum thrivium").</summary>
+    public const string STARTING_GENUS = "Primum";
+
+    public const string STARTING_EPITHET = "mitomae";
+
     /// <summary>
     ///   The startup video shows the Thrive and Revolutionary Games logos. Off until MITOMA has its own.
     /// </summary>

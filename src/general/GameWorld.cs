@@ -419,7 +419,7 @@ public class GameWorld : IArchivable
     /// </summary>
     public MicrobeSpecies CreatePlayerSpecies()
     {
-        var species = NewMicrobeSpecies("Primum", "thrivium");
+        var species = NewMicrobeSpecies(MitomaBrand.STARTING_GENUS, MitomaBrand.STARTING_EPITHET);
         species.BecomePlayerSpecies();
 
         var workMemory1 = new List<Hex>();

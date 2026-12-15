@@ -4293,47 +4293,22 @@ msgstr ""
 "To proceed, press the [b]\"Become Multicellular\"[/b] button."
 
 msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
-msgstr ""
-"To survive, a microbe will need energy ([thrive:compound type=\"atp\"][/thrive:compound]). For your species, that means finding sugar ([thrive:compound type=\"glucose\"][/thrive:compound]).\n"
-"\n"
-"Move around to find a white cloud of [thrive:compound type=\"glucose\"][/thrive:compound], then move over it to absorb it."
+msgstr "You run on energy ([thrive:compound type=\"atp\"][/thrive:compound]), made from sugar ([thrive:compound type=\"glucose\"][/thrive:compound]).\n\nNo sugar nearby. Swim around until you find a white cloud of it."
 
 msgid "MICROBE_STAGE_COLLECT_TEXT"
-msgstr ""
-"To survive, a microbe will need energy ([thrive:compound type=\"atp\"][/thrive:compound]). For your species, that means finding sugar ([thrive:compound type=\"glucose\"][/thrive:compound]).\n"
-"\n"
-"Follow the line from your cell to a nearby white cloud of [thrive:compound type=\"glucose\"][/thrive:compound] and move on top of it to absorb it."
+msgstr "You run on energy ([thrive:compound type=\"atp\"][/thrive:compound]), made from sugar ([thrive:compound type=\"glucose\"][/thrive:compound]).\n\nFollow the line to the white cloud of sugar and swim into it."
 
 msgid "MICROBE_STAGE_CONTROL_TEXT"
-msgstr ""
-"To control your cell, use the keys shown near the cell (center of screen) to move, and the mouse to control the cell orientation.\n"
-"\n"
-"[b]The movement mode can be changed in the options menu.[/b]\n"
-"\n"
-"Try all of the keys for a few seconds to continue."
+msgstr "Move with [thrive:input]g_move_forward[/thrive:input] [thrive:input]g_move_left[/thrive:input] [thrive:input]g_move_backwards[/thrive:input] [thrive:input]g_move_right[/thrive:input].\n\nMove around for a few seconds to continue."
 
 msgid "MICROBE_STAGE_CONTROL_TEXT_CONTROLLER"
-msgstr ""
-"To control your cell, use the controls shown around your cell to move, and the other stick to point the cell.\n"
-"WARNING: controller input is experimental and not fully usable (without a touch pad), also expect bugs\n"
-"Try all of the directions for a few seconds to continue."
+msgstr "Move with the left stick. Point your cell with the right stick.\n\nMove around for a few seconds to continue."
 
 msgid "MICROBE_STAGE_HEALTH_TEXT"
-msgstr ""
-"Keep an eye on your health bar next to the energy ([thrive:compound type=\"atp\"][/thrive:compound]) bar (bottom right).\n"
-"Your cell dies if it runs out of health.\n"
-"You regenerate health while you have [thrive:compound type=\"atp\"][/thrive:compound].\n"
-"You [b]lose health[/b] if you have no [thrive:compound type=\"atp\"][/thrive:compound]."
+msgstr "Bottom right: your health and energy ([thrive:compound type=\"atp\"][/thrive:compound]).\nNo energy, and you start losing health. No health, and you die."
 
 msgid "MICROBE_STAGE_INITIAL"
-msgstr ""
-"On a distant alien planet, eons of volcanic activity in the deep seas have created something remarkable.\n"
-"\n"
-"Life.\n"
-"\n"
-"You are the Last Universal Common Ancestor (LUCA) on this planet. This simple bubble can replicate itself from molecules in the water. In time, it may develop into a complex species that dominates the stars.\n"
-"\n"
-"But first, you will need to survive in this hostile world by collecting compounds to grow, spread out, and evolve while competing against other microbes."
+msgstr "Deep under an alien sea, the vents have cooked up something new.\n\nYou.\n\nEat. Grow. Split. Everything else down here is trying to do the same, and some of it will try it on you."
 
 msgid "MICROBE_STAGE_INITIAL_PANSPERMIA"
 msgstr ""
@@ -7517,12 +7492,7 @@ msgstr ""
 "Try changing one of the environmental tolerances to close this tutorial."
 
 msgid "TUTORIAL_MICROBE_STAGE_EDITOR_BUTTON_TUTORIAL"
-msgstr ""
-"You have survived long enough for your cell to reproduce.\n"
-"\n"
-"Each time you reproduce, you will be taken to the editor.\n"
-"\n"
-"To enter the editor, press the large circular button in the bottom right."
+msgstr "You're ready to split.\n\nPress [thrive:input]g_reproduce[/thrive:input] or the big button, bottom right, to evolve."
 
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFED_TEXT"
 msgstr ""
@@ -7553,18 +7523,10 @@ msgstr ""
 "The line points to something you are [i]large enough[/i] to engulf, but you may not be able to actually [i]catch[/i] it."
 
 msgid "TUTORIAL_MICROBE_STAGE_ENVIRONMENT_PANEL"
-msgstr ""
-"Local conditions are shown in the [b]environment panel[/b] on the left side of the screen.\n"
-"\n"
-"Eyes haven't evolved yet, but species may already rely on sunlight (or temperature) to generate food. If that's you, pay attention!\n"
-"\n"
-"Photosynthesis is ineffective during night-time. So, any cells that rely on [b]photosynthesis[/b] need to have enough compound storage [thrive:icon]StorageIcon[/thrive:icon] to survive the night."
+msgstr "The [b]environment panel[/b] on the left shows local conditions.\n\nCells that live on sunlight go hungry at night unless they store enough to last."
 
 msgid "TUTORIAL_MICROBE_STAGE_HELP_MENU_AND_ZOOM"
-msgstr ""
-"If you still need more guidance, check the help menu. You can open it with the question mark button in the bottom left at any time.\n"
-"\n"
-"One more tip: you can zoom out your view with [thrive:input]g_zoom_out[/thrive:input]."
+msgstr "Lost? The ? button, bottom left, opens help.\n\nZoom out with [thrive:input]g_zoom_out[/thrive:input]."
 
 msgid "TUTORIAL_MICROBE_STAGE_LEAVE_COLONY_TEXT"
 msgstr ""
@@ -7574,10 +7536,7 @@ msgstr ""
 "Exit the colony to resume your growth by pressing [thrive:input]g_unbind_all[/thrive:input]."
 
 msgid "TUTORIAL_MICROBE_STAGE_MEMBER_DIED"
-msgstr ""
-"A member of your species has just sadly died! This will affect your population as an external effect once you reach the editor.\n"
-"\n"
-"You can edit the behaviour of your species in the editor to tweak the AI behaviour. Or make helpful edits, like adding the chemoreceptor, that make the gameplay easier."
+msgstr "One of your kind just died. Deaths shrink your population, which you'll see in the editor."
 
 msgid "TUTORIAL_MICROBE_STAGE_OPEN_PROCESS_PANEL"
 msgstr ""
@@ -7590,10 +7549,7 @@ msgstr ""
 "Press the highlighted button in the bottom left to toggle the process panel open."
 
 msgid "TUTORIAL_MICROBE_STAGE_PAUSING"
-msgstr ""
-"You can pause at any time. For example, to focus on a longer tutorial. While paused you can also save interesting species you see with the fossilization feature.\n"
-"\n"
-"Press the pause symbol in the bottom left (second button from the left) to see how pausing works. Then resume the game to continue."
+msgstr "Press [thrive:input]g_pause[/thrive:input] to pause, then again to resume. While paused you can fossilize species you find interesting."
 
 msgid "TUTORIAL_MICROBE_STAGE_PROCESS_PANEL"
 msgstr ""
@@ -7607,10 +7563,7 @@ msgstr ""
 "To try out what happens when you run out of compounds, try turning off one of the processes and then [b]immediately turn it back on[/b] to stop dying. Note that the game needs to be unpaused."
 
 msgid "TUTORIAL_MICROBE_STAGE_REPRODUCE_TEXT"
-msgstr ""
-"Life needs more molecules than just sugar. See which other kinds of clouds your microbe can collect!\n"
-"\n"
-"The orange ([thrive:compound type=\"ammonia\"][/thrive:compound]) and purple ([thrive:compound type=\"phosphates\"][/thrive:compound]) bars in the bottom right show your [b]progress[/b]. They turn white when you’re ready to reproduce."
+msgstr "Sugar keeps you alive. To split, you also need ammonia ([thrive:compound type=\"ammonia\"][/thrive:compound]) and phosphate ([thrive:compound type=\"phosphates\"][/thrive:compound]).\n\nThe orange and purple bars, bottom right, show how close you are."
 
 msgid "TUTORIAL_MICROBE_STAGE_RESOURCE_SPLIT"
 msgstr ""
@@ -11588,3 +11541,54 @@ msgstr "Zoom out"
 
 #~ msgid "OXYTOXY"
 #~ msgstr "OxyToxy"
+
+msgid "MITOMA_GOAL_EVOLVE"
+msgstr "Ready to evolve. Press"
+
+msgid "MITOMA_GOAL_GAMETE"
+msgstr "Ready to release a gamete. Press"
+
+msgid "MITOMA_GOAL_LOW_ENERGY"
+msgstr "Low on energy. Find food."
+
+msgid "MITOMA_GOAL_GROW"
+msgstr "Eat ammonia and phosphate to fill the ring ({0}%)."
+
+msgid "MITOMA_GOAL_RESPAWN"
+msgstr "Your cell died. A new one is on its way."
+
+msgid "MITOMA_GOAL_STARVING"
+msgstr "Running low on sugar. Follow the line to food."
+
+msgid "MITOMA_IMPORT_SPECIMEN"
+msgstr "Import specimen"
+
+msgid "MITOMA_IMPORT_SPECIMEN_TOOLTIP"
+msgstr "Add a species someone shared with you (.thrivefossil file)"
+
+msgid "MITOMA_LINEAGE_TITLE"
+msgstr "Lineage Record"
+
+msgid "MITOMA_LINEAGE_HUNTER"
+msgstr "Hunter line. Your ancestors ate other cells, and the hunger stayed in the blood."
+
+msgid "MITOMA_LINEAGE_VENTBORN"
+msgstr "Vent-born. Your line grew up in the heat and the poison and learned to live on it."
+
+msgid "MITOMA_LINEAGE_SURVIVOR"
+msgstr "Survivor line. Your ancestors died, again and again, and the ones that lived remembered why."
+
+msgid "MITOMA_LINEAGE_GRAZER"
+msgstr "Grazer line. Your ancestors drifted, fed and split. Quiet, patient, still here."
+
+msgid "MITOMA_LINEAGE_STATS"
+msgstr "Splits: {0}    Cells digested: {1}    Deaths: {2}"
+
+msgid "MITOMA_LINEAGE_HOME"
+msgstr "Home waters: {0}"
+
+msgid "MITOMA_LINEAGE_UNLOCK"
+msgstr "Heritage: {0} is now available in the editor."
+
+msgid "MITOMA_GOAL_POISONED"
+msgstr "The yellow clouds are poisoning you. Swim clear of them."

@@ -36,14 +36,62 @@ OVERRIDES = {
     "DEVELOPMENT_SUPPORTED_BY": "MITOMA by Brennan Meyer  |  Thrive development supported by "
     "Revolutionary Games Studio ry",
     "LICENSES_COVERING_THRIVE": "Licenses covering MITOMA and Thrive, the game it is based on, are shown here",
+    # Pass 2: shorter first-time tutorial text, in MITOMA's voice, controller-friendly (12/14/2026)
+    "MICROBE_STAGE_INITIAL": "Deep under an alien sea, the vents have cooked up something new.\n\nYou.\n\n"
+    "Eat. Grow. Split. Everything else down here is trying to do the same, and some of it will try it on you.",
+    "MICROBE_STAGE_CONTROL_TEXT": "Move with [thrive:input]g_move_forward[/thrive:input] [thrive:input]g_move_left[/thrive:input] [thrive:input]g_move_backwards[/thrive:input] [thrive:input]g_move_right[/thrive:input].\n\nMove around for a few seconds to continue.",
+    "MICROBE_STAGE_CONTROL_TEXT_CONTROLLER": "Move with the left stick. Point your cell with the right stick.\n\n"
+    "Move around for a few seconds to continue.",
+    "MICROBE_STAGE_COLLECT_TEXT": "You run on energy ([thrive:compound type=\"atp\"][/thrive:compound]), made from sugar ([thrive:compound type=\"glucose\"][/thrive:compound]).\n\nFollow the line to the white "
+    "cloud of sugar and swim into it.",
+    "MICROBE_STAGE_COLLECT_SEARCH_TEXT": "You run on energy ([thrive:compound type=\"atp\"][/thrive:compound]), made from sugar ([thrive:compound type=\"glucose\"][/thrive:compound]).\n\nNo sugar nearby. "
+    "Swim around until you find a white cloud of it.",
+    "MICROBE_STAGE_HEALTH_TEXT": "Bottom right: your health and energy ([thrive:compound type=\"atp\"][/thrive:compound]).\nNo energy, and you start losing health. "
+    "No health, and you die.",
+    "TUTORIAL_MICROBE_STAGE_REPRODUCE_TEXT": "Sugar keeps you alive. To split, you also need ammonia ([thrive:compound type=\"ammonia\"][/thrive:compound]) and "
+    "phosphate ([thrive:compound type=\"phosphates\"][/thrive:compound]).\n\nThe orange and purple bars, bottom right, show how close you are.",
+    "TUTORIAL_MICROBE_STAGE_EDITOR_BUTTON_TUTORIAL": "You're ready to split.\n\nPress [thrive:input]g_reproduce[/thrive:input] or the big button, "
+    "bottom right, to evolve.",
+    "TUTORIAL_MICROBE_STAGE_HELP_MENU_AND_ZOOM": "Lost? The ? button, bottom left, opens help.\n\n"
+    "Zoom out with [thrive:input]g_zoom_out[/thrive:input].",
+    "TUTORIAL_MICROBE_STAGE_ENVIRONMENT_PANEL": "The [b]environment panel[/b] on the left shows local conditions.\n\n"
+    "Cells that live on sunlight go hungry at night unless they store enough to last.",
+    "TUTORIAL_MICROBE_STAGE_MEMBER_DIED": "One of your kind just died. Deaths shrink your population, which you'll "
+    "see in the editor.",
+    "TUTORIAL_MICROBE_STAGE_PAUSING": "Press [thrive:input]g_pause[/thrive:input] to pause, then again to resume. While paused you can fossilize "
+    "species you find interesting.",
     # Buttons and an achievement that pun on the Thrive name.
     "BEGIN_THRIVING": "Begin Evolving",
     "CONTINUE_THRIVING": "Continue Evolving",
     "THRIVIN_ACHIEVEMENT": "Festerin'",
 }
 
+# Text MITOMA adds (new keys, appended to the end of the file if missing).
+NEW_ENTRIES = {
+    "MITOMA_GOAL_EVOLVE": "Ready to evolve. Press",
+    "MITOMA_GOAL_GAMETE": "Ready to release a gamete. Press",
+    "MITOMA_GOAL_LOW_ENERGY": "Low on energy. Find food.",
+    "MITOMA_LINEAGE_TITLE": "Lineage Record",
+    "MITOMA_LINEAGE_HUNTER": "Hunter line. Your ancestors ate other cells, and the hunger stayed in the blood.",
+    "MITOMA_LINEAGE_VENTBORN": "Vent-born. Your line grew up in the heat and the poison and learned to live on it.",
+    "MITOMA_LINEAGE_SURVIVOR": "Survivor line. Your ancestors died, again and again, and the ones that lived "
+    "remembered why.",
+    "MITOMA_LINEAGE_GRAZER": "Grazer line. Your ancestors drifted, fed and split. Quiet, patient, still here.",
+    "MITOMA_LINEAGE_STATS": "Splits: {0}    Cells digested: {1}    Deaths: {2}",
+    "MITOMA_LINEAGE_HOME": "Home waters: {0}",
+    "MITOMA_LINEAGE_UNLOCK": "Heritage: {0} is now available in the editor.",
+    "MITOMA_IMPORT_SPECIMEN": "Import specimen",
+    "MITOMA_IMPORT_SPECIMEN_TOOLTIP": "Add a species someone shared with you (.thrivefossil file)",
+    "MITOMA_GOAL_POISONED": "The yellow clouds are poisoning you. Swim clear of them.",
+    "MITOMA_GOAL_STARVING": "Running low on sugar. Follow the line to food.",
+    "MITOMA_GOAL_RESPAWN": "Your cell died. A new one is on its way.",
+    "MITOMA_GOAL_GROW": "Eat ammonia and phosphate to fill the ring ({0}%).",
+}
+
 # Sentences to cut out of otherwise fine text.
 REMOVALS = [
+    # MITOMA supports controllers fully (M7); a new player shouldn't be told otherwise.
+    "WARNING: controller input is experimental and not fully usable (without a touch pad), also expect bugs\\n",
     " Or, if you share your save with the Thrive developers, the data might be fixable.",
 ]
 
@@ -103,6 +151,21 @@ def main():
         if new_lines != lines:
             changed += 1
             entries[index] = newline.join(new_lines)
+
+    for key, text in NEW_ENTRIES.items():
+        entry = 'msgid "%s"%smsgstr "%s"' % (key, newline, po_escape(text))
+        found = [i for i, e in enumerate(entries) if e.split(newline)[0] == 'msgid "%s"' % key]
+        if found:
+            old = entries[found[0]]
+            tail = old[len(old.rstrip(newline)):]
+            if old.rstrip(newline) != entry:
+                entries[found[0]] = entry + tail
+                changed += 1
+        else:
+            trailing = entries[-1].endswith(newline)
+            entries[-1] = entries[-1].rstrip(newline)
+            entries.append(entry + (newline if trailing else ""))
+            changed += 1
 
     io.open(PO_PATH, "w", encoding="utf-8", newline="").write((newline + newline).join(entries))
     print("entries changed: %d" % changed)

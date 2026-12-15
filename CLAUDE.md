@@ -1,9 +1,13 @@
 # MITOMA
 
 Dark body-horror reskin of **Thrive 2.0.0** (Godot 4.7.2 .NET, C#, GPLv3 code,
-CC-BY-SA 3.0 assets). Pass 1 changes look, sound, branding and controller
-support only — **no gameplay, balance or simulation changes**. If a visual
-change needs gameplay code, stop and ask.
+CC-BY-SA 3.0 assets). Pass 1 changed look, sound, branding and controller
+support only. **Pass 2 started 12/14/2026** (Brennan: "Start Pass 2 now"):
+gameplay and balance changes are allowed, one feature branch at a time
+(`p2-…`), each agreed with Brennan before building. Ideas live in
+`docs/PASS2_IDEAS.md` (what's built is logged at its end; gameplay code is
+in `src/mitoma/gameplay/`). Pass 1 leftovers still open: rotate-glyph size,
+editor Confirm hint, loading-screen art, M8 verify.
 
 ## Where things are
 
@@ -26,7 +30,8 @@ filter only — it's a Thrive prototype). M6 audio — done (files replaced in p
 by `make_ambience.py`, `make_sfx.py` + `dubfx.py`, `make_music.py`; Suno music swap
 pending after 12/25/2026, see `docs/M6_PLAN.md`). M7 controller — done (`apply_pad_bindings.py`,
 `src/mitoma/input/`; tests `PadInputTest`, `FocusSweepTest`; real-pad playtest
-still to do). Next: M8 verify.
+still to do). M7b HUD/onboarding — built (`src/mitoma/hud/`, `HudTidy` autoload;
+tests `OnboardingCapture`, `TutorialSlotTest`, `GoalLineTest`, `EditorRoundTripTest`; see `docs/M7B_PLAN.md`). Next: M8 verify.
 Show screenshots at the end of M2–M5 before moving on.
 
 ## Rules for changes

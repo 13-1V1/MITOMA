@@ -50,6 +50,22 @@ assets/textures/gui/logo_small.png -filter -diff -merge binary
 assets/mitoma/** !filter !diff !merge
 assets/textures/gui/bevel/hSeparatorCentered.png -filter -diff -merge binary
 assets/textures/gui/bevel/vSeparatorUp.png -filter -diff -merge binary
+assets/textures/gui/bevel/MainMenuActive.png -filter -diff -merge binary
+assets/textures/gui/bevel/closeButtonActive.png -filter -diff -merge binary
+assets/textures/gui/bevel/compoundsButtonActive.png -filter -diff -merge binary
+assets/textures/gui/bevel/compressPanelActive.png -filter -diff -merge binary
+assets/textures/gui/bevel/environmentButtonActive.png -filter -diff -merge binary
+assets/textures/gui/bevel/expandPanelActive.png -filter -diff -merge binary
+assets/textures/gui/bevel/fossilisationButtonActive.png -filter -diff -merge binary
+assets/textures/gui/bevel/helpButtonActive.png -filter -diff -merge binary
+assets/textures/gui/bevel/homeButtonActive.png -filter -diff -merge binary
+assets/textures/gui/bevel/navigationButtonActive.png -filter -diff -merge binary
+assets/textures/gui/bevel/pauseButtonActive.png -filter -diff -merge binary
+assets/textures/gui/bevel/randomizeButtonActive.png -filter -diff -merge binary
+assets/textures/gui/bevel/searchButtonActive.png -filter -diff -merge binary
+assets/textures/gui/bevel/statisticsButtonActive.png -filter -diff -merge binary
+assets/textures/gui/bevel/topLeftButtonActive.png -filter -diff -merge binary
+assets/textures/gui/bevel/trashButtonActive.png -filter -diff -merge binary
 assets/textures/gui/BG_Menu01.png -filter -diff -merge binary
 assets/textures/gui/BG_Menu02.png -filter -diff -merge binary
 assets/textures/gui/BG_Menu03.png -filter -diff -merge binary

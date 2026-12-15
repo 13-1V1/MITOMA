@@ -1081,6 +1081,7 @@ public sealed partial class MicrobeStage : CreatureStageBase<Entity, MicrobeWorl
         bool playerHandled = false;
 
         var multicellularSpecies = GameWorld.ChangeSpeciesToMulticellular(previousSpecies, true);
+        Heritage.OnBecameMulticellular(CurrentGame!);
         foreach (var microbe in playerSpeciesMicrobes)
         {
             // Direct component setting is safe as we verified above we aren't running during a simulation update
