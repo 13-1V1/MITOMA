@@ -5,7 +5,8 @@ CC-BY-SA 3.0 assets). Pass 1 changed look, sound, branding and controller
 support only. **Pass 2 started 12/14/2026** (Brennan: "Start Pass 2 now"):
 gameplay and balance changes are allowed, one feature branch at a time
 (`p2-…`), each agreed with Brennan before building. Ideas live in
-`docs/PASS2_IDEAS.md`. Pass 1 leftovers still open: rotate-glyph size,
+`docs/PASS2_IDEAS.md` (what's built is logged at its end; gameplay code is
+in `src/mitoma/gameplay/`). Pass 1 leftovers still open: rotate-glyph size,
 editor Confirm hint, loading-screen art, M8 verify.
 
 ## Where things are

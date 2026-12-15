@@ -30,6 +30,7 @@ public static class StarterHelp
     private const float LOW_SUGAR = 0.3f;
     private const float SUGAR_AMOUNT = 200000;
     private const float SEARCH_INTERVAL = 0.5f;
+    private const double POISON_SHOW_SECONDS = 4;
 
     // Same offset Thrive uses for its free cloud after the editor
     private static readonly Vector3 SugarOffset = new(0, 0, -25);
@@ -40,10 +41,18 @@ public static class StarterHelp
     private static bool seenAnyPlayer;
     private static double sinceSearch;
     private static double sinceProbe;
+    private static double poisonedFor;
+    private static float lastHealth = -1;
     private static Vector3? target;
 
     /// <summary>True while the starving guide is pointing at food.</summary>
     public static bool Guiding => line != null && GodotObject.IsInstanceValid(line) && line.Visible;
+
+    /// <summary>
+    ///   True for a few seconds after the player loses health while holding hydrogen sulfide (Thrive hurts cells
+    ///   without chemosynthesis proteins that store it; new players at the vent don't know why they're dying).
+    /// </summary>
+    public static bool Poisoned => poisonedFor > 0;
 
     /// <summary>How many starter sugar clouds were placed this session, for tests.</summary>
     public static int SugarClouds { get; private set; }
@@ -76,9 +85,13 @@ public static class StarterHelp
         }
 
         stage.SetMeta("mitoma_player_alive", stage.HasAlivePlayer);
+        ShareSpecimen.RunTestOnce(stage);
+        Heritage.RunTestOnce(stage);
 
         if (!stage.HasAlivePlayer || stage.MovingToEditor)
         {
+            poisonedFor = 0;
+            lastHealth = -1;
             line.Visible = false;
             return;
         }
@@ -96,6 +109,7 @@ public static class StarterHelp
                 float cap = bag.GetCapacityForCompound(Compound.ATP);
                 stage.SetMeta("mitoma_atp", cap > 0 ? bag.GetCompoundAmount(Compound.ATP) / cap : 0f);
                 stage.SetMeta("mitoma_glucose", bag.GetCompoundAmount(Compound.Glucose));
+                stage.SetMeta("mitoma_h2s", bag.GetCompoundAmount(Compound.Hydrogensulfide));
             }
 
             if (player.Has<Health>())
@@ -110,6 +124,9 @@ public static class StarterHelp
             }
         }
 
+        UpdatePoison(player, delta);
+        stage.SetMeta("mitoma_poisoned", Poisoned);
+
         if (!Enabled)
             return;
 
@@ -120,6 +137,24 @@ public static class StarterHelp
         }
 
         UpdateGuide(player, delta);
+    }
+
+    private static void UpdatePoison(Entity player, double delta)
+    {
+        poisonedFor = Mathf.Max(0, poisonedFor - delta);
+        if (!player.Has<Health>() || !player.Has<CompoundStorage>())
+            return;
+
+        float health = player.Get<Health>().CurrentHealth;
+        bool holdingSulfide = player.Get<CompoundStorage>().Compounds.GetCompoundAmount(Compound.Hydrogensulfide) >
+            0.005f;
+        bool protectedCell = player.Has<OrganelleContainer>() &&
+            player.Get<OrganelleContainer>().HydrogenSulfideProtection;
+
+        if (lastHealth >= 0 && health < lastHealth - 0.5f && holdingSulfide && !protectedCell)
+            poisonedFor = POISON_SHOW_SECONDS;
+
+        lastHealth = health;
     }
 
     private static void OnPlayerSpawned(Entity player)

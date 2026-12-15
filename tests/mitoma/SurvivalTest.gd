@@ -66,9 +66,10 @@ func _run() -> void:
 		if fmod(elapsed, 5.0) < STEP:
 			var me2: Vector3 = stage.get_meta("mitoma_player_pos", Vector3.ZERO)
 			var food2: Vector3 = stage.get_meta("mitoma_food_pos", me2)
-			print("SURVIVE %s t=%.0f alive=%s atp=%.2f glucose=%.2f hp=%.0f line=%s food_dist=%.0f" % [label, elapsed,
+			print("SURVIVE %s t=%.0f alive=%s atp=%.2f glucose=%.2f hp=%.0f h2s=%.2f poisoned=%s line=%s food_dist=%.0f" % [label, elapsed,
 				alive, stage.get_meta("mitoma_atp", -1.0), stage.get_meta("mitoma_glucose", -1.0),
-				stage.get_meta("mitoma_hp", -1.0), _line_showing(tree),
+				stage.get_meta("mitoma_hp", -1.0), stage.get_meta("mitoma_h2s", -1.0),
+				stage.get_meta("mitoma_poisoned", false), _line_showing(tree),
 				Vector2(food2.x - me2.x, food2.z - me2.z).length()])
 		# Keep tutorial boxes from pausing the run: close any that wait for A
 		if fmod(elapsed, 10.0) < STEP:

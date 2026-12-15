@@ -11559,3 +11559,36 @@ msgstr "Your cell died. A new one is on its way."
 
 msgid "MITOMA_GOAL_STARVING"
 msgstr "Running low on sugar. Follow the line to food."
+
+msgid "MITOMA_IMPORT_SPECIMEN"
+msgstr "Import specimen"
+
+msgid "MITOMA_IMPORT_SPECIMEN_TOOLTIP"
+msgstr "Add a species someone shared with you (.thrivefossil file)"
+
+msgid "MITOMA_LINEAGE_TITLE"
+msgstr "Lineage Record"
+
+msgid "MITOMA_LINEAGE_HUNTER"
+msgstr "Hunter line. Your ancestors ate other cells, and the hunger stayed in the blood."
+
+msgid "MITOMA_LINEAGE_VENTBORN"
+msgstr "Vent-born. Your line grew up in the heat and the poison and learned to live on it."
+
+msgid "MITOMA_LINEAGE_SURVIVOR"
+msgstr "Survivor line. Your ancestors died, again and again, and the ones that lived remembered why."
+
+msgid "MITOMA_LINEAGE_GRAZER"
+msgstr "Grazer line. Your ancestors drifted, fed and split. Quiet, patient, still here."
+
+msgid "MITOMA_LINEAGE_STATS"
+msgstr "Splits: {0}    Cells digested: {1}    Deaths: {2}"
+
+msgid "MITOMA_LINEAGE_HOME"
+msgstr "Home waters: {0}"
+
+msgid "MITOMA_LINEAGE_UNLOCK"
+msgstr "Heritage: {0} is now available in the editor."
+
+msgid "MITOMA_GOAL_POISONED"
+msgstr "The yellow clouds are poisoning you. Swim clear of them."

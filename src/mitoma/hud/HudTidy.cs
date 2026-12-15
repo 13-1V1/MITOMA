@@ -25,6 +25,11 @@ public partial class HudTidy : Node
         GetTree().NodeAdded -= OnNodeAdded;
     }
 
+    public override void _Input(InputEvent @event)
+    {
+        PadRumble.OnInput(@event);
+    }
+
     public override void _Process(double delta)
     {
         TutorialSlot.Update();
@@ -33,6 +38,8 @@ public partial class HudTidy : Node
         OverlayPlacement.Update();
         EditorTutorialDodge.Update();
         StarterHelp.Update(delta);
+        PadRumble.Update(delta);
+        Heritage.Update(delta);
     }
 
     private static void OnNodeAdded(Node node)
@@ -43,12 +50,23 @@ public partial class HudTidy : Node
                 TutorialSlot.OnNodeAdded(dialog);
                 EditorTutorialDodge.OnDialogAdded(dialog);
                 HudLooks.OnTutorialDialogAdded(dialog);
+                Heritage.OnTutorialDialogAdded(dialog);
+                break;
+            case FossilisationDialog fossilDialog:
+                ShareSpecimen.OnFossilDialogAdded(fossilDialog);
+                break;
+            case ThriveopediaMuseumPage museumPage:
+                ShareSpecimen.OnMuseumPageAdded(museumPage);
+                break;
+            case MulticellularEditor multicellularEditor:
+                multicellularEditor.Ready += () => Heritage.OnEditorReady(multicellularEditor);
                 break;
             case GuidanceLine line:
                 HudLooks.OnGuideLineAdded(line);
                 break;
             case MicrobeStage microbeStage:
                 StarterHelp.OnStageAdded(microbeStage);
+                PadRumble.OnStageAdded(microbeStage);
                 break;
             case MicrobeHUD microbeHud:
                 GoalLine.OnHudAdded(microbeHud);

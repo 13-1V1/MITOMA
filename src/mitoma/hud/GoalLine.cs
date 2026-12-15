@@ -34,6 +34,7 @@ public static class GoalLine
         LowEnergy,
         Grow,
         Respawning,
+        Poisoned,
     }
 
     /// <summary>
@@ -96,6 +97,9 @@ public static class GoalLine
                 SetLine(Localization.Translate(StarterHelp.Guiding ? "MITOMA_GOAL_STARVING" : "MITOMA_GOAL_LOW_ENERGY"),
                     false);
                 break;
+            case Goal.Poisoned:
+                SetLine(Localization.Translate("MITOMA_GOAL_POISONED"), false);
+                break;
             case Goal.Respawning:
                 SetLine(Localization.Translate("MITOMA_GOAL_RESPAWN"), false);
                 break;
@@ -121,6 +125,10 @@ public static class GoalLine
         // Dead: say a new cell is coming, unless a blocking window (extinction) is up
         if (!stage.HasAlivePlayer)
             return ModalManager.Instance.IsTopMostPopupExclusive ? Goal.None : Goal.Respawning;
+
+        // Hurting is more urgent than anything else on the line
+        if (StarterHelp.Poisoned)
+            return Goal.Poisoned;
 
         if (editorButton != null && GodotObject.IsInstanceValid(editorButton) && !editorButton.Disabled)
             return stage.PlayerUsesSexualReproduction() ? Goal.ReleaseGamete : Goal.Evolve;
