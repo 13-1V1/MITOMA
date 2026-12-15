@@ -90,3 +90,8 @@ PadInputTest failed 2 checks (stick doesn't move pointer) in the first,
 back-to-back run and passed when re-run alone: the pad cursor moves the
 real Windows mouse, which Windows refuses while the game window isn't in
 front. Run it with nothing else using the mouse.
+
+### Frame rate, 12/15/2026
+
+Stationary 159.04, AI microbes 147.55 (floors 133 / 131; Thrive baseline
+147.82 / 145.61). Details in `docs/PERF_BASELINE.md`. Passed.
