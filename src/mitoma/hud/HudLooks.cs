@@ -63,6 +63,18 @@ public static class HudLooks
             label.Visible = false;
     }
 
+    /// <summary>True if any guide line other than <paramref name="except"/> is on screen.</summary>
+    public static bool OtherGuideLineShowing(GuidanceLine except)
+    {
+        foreach (var other in GuideLines)
+        {
+            if (other != except && GodotObject.IsInstanceValid(other) && other.IsInsideTree() && other.Visible)
+                return true;
+        }
+
+        return false;
+    }
+
     /// <summary>
     ///   Fossil buttons float over creatures when paused. Thrive draws their layer last, so one can sit on top of a
     ///   panel; drawing it first puts the panels on top instead.

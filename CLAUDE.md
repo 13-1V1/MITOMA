@@ -1,9 +1,12 @@
 # MITOMA
 
 Dark body-horror reskin of **Thrive 2.0.0** (Godot 4.7.2 .NET, C#, GPLv3 code,
-CC-BY-SA 3.0 assets). Pass 1 changes look, sound, branding and controller
-support only — **no gameplay, balance or simulation changes**. If a visual
-change needs gameplay code, stop and ask.
+CC-BY-SA 3.0 assets). Pass 1 changed look, sound, branding and controller
+support only. **Pass 2 started 12/14/2026** (Brennan: "Start Pass 2 now"):
+gameplay and balance changes are allowed, one feature branch at a time
+(`p2-…`), each agreed with Brennan before building. Ideas live in
+`docs/PASS2_IDEAS.md`. Pass 1 leftovers still open: rotate-glyph size,
+editor Confirm hint, loading-screen art, M8 verify.
 
 ## Where things are
 

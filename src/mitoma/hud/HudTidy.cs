@@ -32,6 +32,7 @@ public partial class HudTidy : Node
         GoalLine.Update();
         OverlayPlacement.Update();
         EditorTutorialDodge.Update();
+        StarterHelp.Update(delta);
     }
 
     private static void OnNodeAdded(Node node)
@@ -44,6 +45,9 @@ public partial class HudTidy : Node
                 break;
             case GuidanceLine line:
                 HudLooks.OnGuideLineAdded(line);
+                break;
+            case MicrobeStage microbeStage:
+                StarterHelp.OnStageAdded(microbeStage);
                 break;
             case MicrobeHUD microbeHud:
                 GoalLine.OnHudAdded(microbeHud);

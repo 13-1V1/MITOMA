@@ -93,7 +93,8 @@ public static class GoalLine
                 SetLine(Localization.Translate("MITOMA_GOAL_GAMETE"), true);
                 break;
             case Goal.LowEnergy:
-                SetLine(Localization.Translate("MITOMA_GOAL_LOW_ENERGY"), false);
+                SetLine(Localization.Translate(StarterHelp.Guiding ? "MITOMA_GOAL_STARVING" : "MITOMA_GOAL_LOW_ENERGY"),
+                    false);
                 break;
             case Goal.Respawning:
                 SetLine(Localization.Translate("MITOMA_GOAL_RESPAWN"), false);
@@ -132,6 +133,10 @@ public static class GoalLine
             if (capacity > 0 && compounds.GetCompoundAmount(Compound.ATP) / capacity < LOW_ENERGY)
                 return Goal.LowEnergy;
         }
+
+        // Low on stored sugar and the guide is pointing at food: say so before energy crashes
+        if (StarterHelp.Guiding)
+            return Goal.LowEnergy;
 
         if (ammoniaBar != null && phosphateBar != null)
         {

@@ -47,6 +47,7 @@ NEW_ENTRIES = {
     "MITOMA_GOAL_EVOLVE": "Ready to evolve. Press",
     "MITOMA_GOAL_GAMETE": "Ready to release a gamete. Press",
     "MITOMA_GOAL_LOW_ENERGY": "Low on energy. Find food.",
+    "MITOMA_GOAL_STARVING": "Running low on sugar. Follow the line to food.",
     "MITOMA_GOAL_RESPAWN": "Your cell died. A new one is on its way.",
     "MITOMA_GOAL_GROW": "Eat ammonia and phosphate to fill the ring ({0}%).",
 }

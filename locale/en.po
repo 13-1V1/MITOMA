@@ -11603,3 +11603,6 @@ msgstr "Eat ammonia and phosphate to fill the ring ({0}%)."
 
 msgid "MITOMA_GOAL_RESPAWN"
 msgstr "Your cell died. A new one is on its way."
+
+msgid "MITOMA_GOAL_STARVING"
+msgstr "Running low on sugar. Follow the line to food."

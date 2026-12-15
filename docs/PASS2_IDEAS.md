@@ -73,3 +73,16 @@ about 3 minutes. Brennan hit the same wall ("couldn't find enough to grow").
 Pass 1 can't touch balance. Options for Pass 2: more glucose near the
 spawn for generation 1, slower ATP drain while tutorials are on, or a
 "gentle start" difficulty preset as the default for new players.
+
+### Built 12/14/2026 — first five minutes (branch `p2-first-five-minutes`)
+
+- Starter sugar: until the first evolution, each spawn drops Thrive's free
+  glucose cloud next to the player (off on Hard, like Thrive's option).
+- Starving guide: when stored sugar falls below 30% (or ATP below 25%), a
+  guide line points to the nearest sugar and the goal line says so. Low ATP
+  alone was too late: ATP sits near 90% until sugar runs out, then crashes
+  in ~15 s.
+- `src/mitoma/gameplay/StarterHelp.cs`; `MITOMA_STARTER_HELP=0` turns it off.
+- `tests/mitoma/SurvivalTest` (bot follows any guide line, else wanders),
+  5 min: before = starved at 130 s and 282 s; after = no starvation deaths
+  (the one death at 226 s had full sugar and energy — killed by damage).
