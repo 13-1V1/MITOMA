@@ -46,6 +46,12 @@ OVERRIDES = {
     "cloud of sugar and swim into it.",
     "MICROBE_STAGE_COLLECT_SEARCH_TEXT": "You run on energy ([thrive:compound type=\"atp\"][/thrive:compound]), made from sugar ([thrive:compound type=\"glucose\"][/thrive:compound]).\n\nNo sugar nearby. "
     "Swim around until you find a white cloud of it.",
+    "TUTORIAL_MICROBE_EDITOR_CELL_TEXT": "This is the [b]editor[/b]. Spend [b]mutation points[/b] (MP) "
+    "[thrive:icon]MP[/thrive:icon] to change your species. You get [b]100 MP[/b] every generation, so spend them.\n\n"
+    "The hex in the middle is you.\n\n"
+    "Pick a part from the left panel and place it next to the hex with [thrive:input]e_primary[/thrive:input]. Rotate it with [thrive:input]e_rotate_left[/thrive:input] and [thrive:input]e_rotate_right[/thrive:input].\n\n"
+    "[b]Confirm stays locked until you've placed a part.[/b] A piece of cytoplasm or [b]hydrogenase[/b] is a safe "
+    "first choice.",
     "MICROBE_STAGE_HEALTH_TEXT": "Bottom right: your health and energy ([thrive:compound type=\"atp\"][/thrive:compound]).\nNo energy, and you start losing health. "
     "No health, and you die.",
     "TUTORIAL_MICROBE_STAGE_REPRODUCE_TEXT": "Sugar keeps you alive. To split, you also need ammonia ([thrive:compound type=\"ammonia\"][/thrive:compound]) and "

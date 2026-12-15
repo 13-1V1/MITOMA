@@ -21,6 +21,12 @@ public static class MitomaBrand
     /// </summary>
     public const bool THRIVE_NEWS_FEED_ALLOWED = false;
 
+    /// <summary>
+    ///   Size of button pictures inside text (tutorials). Thrive uses 30; the pad shoulder pictures only fill half
+    ///   their image, so at 30 LB/RB read as tiny.
+    /// </summary>
+    public const int INPUT_GLYPH_SIZE = 42;
+
     /// <summary>The player's first species (Thrive's is "Primum thrivium").</summary>
     public const string STARTING_GENUS = "Primum";
 

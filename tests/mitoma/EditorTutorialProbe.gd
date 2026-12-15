@@ -27,6 +27,14 @@ func _run() -> void:
 	var multi := OS.get_cmdline_user_args().has("multicellular")
 	get_parent().remove_child(self)
 	tree.root.add_child(self)
+	if OS.get_cmdline_user_args().has("pad"):
+		# Tap an unbound pad button so prompts switch to controller pictures
+		for v in [true, false]:
+			var m := InputEventJoypadButton.new()
+			m.button_index = JOY_BUTTON_MISC1
+			m.pressed = v
+			Input.parse_input_event(m)
+			await get_tree().process_frame
 	var starter: Node = (load(MULTI if multi else MICROBE) as PackedScene).instantiate()
 	tree.root.add_child(starter)
 	tree.current_scene = starter
